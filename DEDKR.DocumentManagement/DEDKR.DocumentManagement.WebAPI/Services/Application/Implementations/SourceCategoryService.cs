@@ -7,7 +7,6 @@ using DEDKR.DocumentManagement.WebAPI.Exceptions.Application;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts.SourceCategory;
 using DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualBasic;
 
 namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
 {
@@ -67,7 +66,7 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
             var sourceCategory = await _sourceCategoryReadRepository
                 .GetByUidAsync(sourceCategoryUid, false, cancellationToken);
 
-            if(sourceCategory is null)
+            if (sourceCategory is null)
             {
                 throw new NotFoundException(
                     nameof(SourceCategory),
@@ -112,6 +111,71 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
                 .ToListAsync(cancellationToken);
 
             return sourceCategoryOptionDTOs;
+        }
+
+        public async Task DeleteSourceCategoryAsync(Guid sourceCategoryUid, CancellationToken cancellationToken)
+        {
+            var sourceCategory = await _sourceCategoryReadRepository
+                .GetByUidAsync(sourceCategoryUid, true, cancellationToken);
+
+            if (sourceCategory is null)
+            {
+                throw new NotFoundException(nameof(SourceCategory),
+                    nameof(SourceCategory.Uid), sourceCategoryUid);
+            }
+
+            _sourceCategoryWriteRepository.Remove(sourceCategory);
+
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+
+        public async Task<SourceCategoryDetailDTO> UpdateSourceCategoryAsync(
+            Guid sourceCategoryUid,
+            SourceCategoryUpdateDTO sourceCategoryUpdateDTO,
+            CancellationToken cancellationToken)
+        {
+            var existingSourceCategory = await _sourceCategoryReadRepository
+                .GetByUidAsync(sourceCategoryUid, true, cancellationToken);
+
+            if (existingSourceCategory is null)
+            {
+                throw new NotFoundException(
+                    nameof(SourceCategory),
+                    nameof(SourceCategory.Uid),
+                    sourceCategoryUid);
+            }
+
+            if (sourceCategoryUpdateDTO.parent_uid is Guid parentUid)
+            {
+                var parent = await _sourceCategoryReadRepository
+                    .GetByUidAsync(parentUid, false, cancellationToken);
+
+                if (parent is null)
+                {
+                    throw new NotFoundException(
+                        nameof(SourceCategory),
+                        nameof(SourceCategory.ParentUid),
+                        parentUid);
+                }
+
+                if (parent.ParentUid is not null)
+                {
+                    throw new BusinessRuleViolationException(
+                        "Alt kateqoriyaya yeni alt kateqoriya əlavə edilə bilməz.");
+                }
+            }
+
+            _mapper.Map(sourceCategoryUpdateDTO, existingSourceCategory);
+
+            var updatedSourceCategory = _sourceCategoryWriteRepository
+                .Update(existingSourceCategory);
+
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            var sourceCategoryDetailDTO = _mapper
+                .Map<SourceCategoryDetailDTO>(updatedSourceCategory);
+
+            return sourceCategoryDetailDTO;
         }
     }
 }

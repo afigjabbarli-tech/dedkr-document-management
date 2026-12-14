@@ -56,5 +56,30 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
 
             return Ok(sourceCategoryOptionDTOs);
         }
+
+        [HttpDelete("destroy/{uid:guid}")]
+        public async Task<IActionResult> Destroy([FromRoute] Guid uid,
+            CancellationToken cancellationToken)
+        {
+            await _sourceCategoryService
+                .DeleteSourceCategoryAsync(uid, cancellationToken);
+
+            return NoContent();
+        }
+
+        [HttpPut("update/{uid:guid}")]
+        public async Task<IActionResult> Update(
+            [FromRoute] Guid uid,
+            [FromForm] SourceCategoryUpdateDTO sourceCategoryUpdateDTO,
+            CancellationToken cancellationToken)
+        {
+            var sourceCategoryDetailDTO = await _sourceCategoryService
+                .UpdateSourceCategoryAsync(
+                uid,
+                sourceCategoryUpdateDTO,
+                cancellationToken);
+
+            return Ok(sourceCategoryUpdateDTO);
+        }
     }
 }

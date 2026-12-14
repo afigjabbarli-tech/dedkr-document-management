@@ -15,5 +15,12 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts
 
         Task<List<SourceCategoryOptionDTO>> GetSourceCategoryOptionsAsync(
             CancellationToken cancellationToken);
+
+        Task DeleteSourceCategoryAsync(Guid sourceCategoryUid, CancellationToken cancellationToken);
+
+        Task<SourceCategoryDetailDTO> UpdateSourceCategoryAsync(
+            Guid sourceCategoryUid,
+            SourceCategoryUpdateDTO sourceCategoryUpdateDTO,
+            CancellationToken cancellationToken);
     }
 }

@@ -16,6 +16,10 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
                 ISourceCategoryService,
                 SourceCategoryService>();
 
+            services.AddScoped<
+                ISourceService,
+                SourceService>();
+
             return services;
         }
     }

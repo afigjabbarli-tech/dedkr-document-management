@@ -15,5 +15,8 @@ namespace DEDKR.DocumentManagement.WebAPI.Entities
 
         public ICollection<SourceCategory> Children
         { get; set; } = [];
+
+        public ICollection<Source> Sources
+        { get; set; } = [];
     }
 }

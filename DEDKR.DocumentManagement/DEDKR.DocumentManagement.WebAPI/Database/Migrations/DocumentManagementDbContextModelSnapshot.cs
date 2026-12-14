@@ -126,6 +126,115 @@ namespace DEDKR.DocumentManagement.WebAPI.Database.Migrations
                     b.ToTable("document_type_storage_institutions", (string)null);
                 });
 
+            modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.Source", b =>
+                {
+                    b.Property<Guid>("Uid")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("uid")
+                        .HasColumnOrder(0)
+                        .HasDefaultValueSql("NEWSEQUENTIALID()");
+
+                    b.Property<string>("Abbreviation")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("abbreviation")
+                        .HasColumnOrder(11);
+
+                    b.Property<DateTime?>("ActivityEndDate")
+                        .HasColumnType("date")
+                        .HasColumnName("activity_end_date")
+                        .HasColumnOrder(14);
+
+                    b.Property<string>("ActivityPeriodNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
+                        .HasColumnName("activity_period_note")
+                        .HasColumnOrder(15);
+
+                    b.Property<DateTime?>("ActivityStartDate")
+                        .HasColumnType("date")
+                        .HasColumnName("activity_start_date")
+                        .HasColumnOrder(13);
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at")
+                        .HasColumnOrder(2);
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("created_by")
+                        .HasColumnOrder(1);
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("deleted_at")
+                        .HasColumnOrder(6);
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("deleted_by")
+                        .HasColumnOrder(5);
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)")
+                        .HasColumnName("description")
+                        .HasColumnOrder(12);
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_deleted")
+                        .HasColumnOrder(7);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("name")
+                        .HasColumnOrder(9);
+
+                    b.Property<string>("ShortName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("short_name")
+                        .HasColumnOrder(10);
+
+                    b.Property<Guid>("SourceCategoryUid")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("source_category_uid")
+                        .HasColumnOrder(8);
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at")
+                        .HasColumnOrder(4);
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by")
+                        .HasColumnOrder(3);
+
+                    b.HasKey("Uid");
+
+                    b.HasIndex("Abbreviation")
+                        .HasDatabaseName("ix_sources_abbreviation");
+
+                    b.HasIndex("Name")
+                        .HasDatabaseName("ix_sources_name");
+
+                    b.HasIndex("SourceCategoryUid")
+                        .HasDatabaseName("ix_sources_source_category_uid");
+
+                    b.ToTable("sources", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_sources_activity_period", "[activity_start_date] IS NULL OR [activity_end_date] IS NULL OR [activity_end_date] >= [activity_start_date]");
+                        });
+                });
+
             modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.SourceCategory", b =>
                 {
                     b.Property<Guid>("Uid")
@@ -382,6 +491,18 @@ namespace DEDKR.DocumentManagement.WebAPI.Database.Migrations
                     b.Navigation("StorageInstitution");
                 });
 
+            modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.Source", b =>
+                {
+                    b.HasOne("DEDKR.DocumentManagement.WebAPI.Entities.SourceCategory", "SourceCategory")
+                        .WithMany("Sources")
+                        .HasForeignKey("SourceCategoryUid")
+                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .IsRequired()
+                        .HasConstraintName("fk_sources_source_category_uid");
+
+                    b.Navigation("SourceCategory");
+                });
+
             modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.SourceCategory", b =>
                 {
                     b.HasOne("DEDKR.DocumentManagement.WebAPI.Entities.SourceCategory", "Parent")
@@ -403,6 +524,8 @@ namespace DEDKR.DocumentManagement.WebAPI.Database.Migrations
             modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.SourceCategory", b =>
                 {
                     b.Navigation("Children");
+
+                    b.Navigation("Sources");
                 });
 
             modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.StorageInstitution", b =>
