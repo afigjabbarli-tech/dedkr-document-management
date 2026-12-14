@@ -1,4 +1,6 @@
-﻿using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts.StorageInstitution;
+﻿using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts.SourceCategory;
+using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts.StorageInstitution;
+using DEDKR.DocumentManagement.WebAPI.Repositories.Implementations.SourceCategory;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Implementations.StorageInstitution;
 
 namespace DEDKR.DocumentManagement.WebAPI.Extensions
@@ -15,6 +17,14 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
             services.AddScoped<
                 IStorageInstitutionWriteRepository,
                 StorageInstitutionWriteRepository>();
+
+            services.AddScoped<
+                ISourceCategoryReadRepository,
+                SourceCategoryReadRepository>();
+
+            services.AddScoped<
+                ISourceCategoryWriteRepository,
+                SourceCategoryWriteRepository>();
 
             return services;
         }
