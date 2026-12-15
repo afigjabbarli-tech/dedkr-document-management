@@ -74,19 +74,19 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
             return NoContent();
         }
 
-        //[HttpPut("update/{uid:guid}")]
-        //public async Task<IActionResult> Update(
-        //    [FromRoute] Guid uid,
-        //    [FromForm] PropertyTypeUpdateDTO propertyTypeUpdateDTO,
-        //    CancellationToken cancellationToken)
-        //{
-        //    var propertyTypeDetailDTO = await _propertyTypeService
-        //        .UpdatePropertyTypeAsync(
-        //            uid,
-        //            propertyTypeUpdateDTO,
-        //            cancellationToken);
+        [HttpPut("update/{uid:guid}")]
+        public async Task<IActionResult> Update(
+            [FromRoute] Guid uid,
+            [FromForm] PropertyTypeUpdateDTO propertyTypeUpdateDTO,
+            CancellationToken cancellationToken)
+        {
+            var propertyTypeDetailDTO = await _propertyTypeService
+                .UpdatePropertyTypeAsync(
+                    uid,
+                    propertyTypeUpdateDTO,
+                    cancellationToken);
 
-        //    return Ok(propertyTypeDetailDTO);
-        //}
+            return Ok(propertyTypeDetailDTO);
+        }
     }
 }

@@ -22,9 +22,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts
             Guid propertyTypeUid,
             CancellationToken cancellationToken);
 
-        //Task<PropertyTypeDetailDTO> UpdatePropertyTypeAsync(
-        //    Guid propertyTypeUid,
-        //    PropertyTypeUpdateDTO propertyTypeUpdateDTO,
-        //    CancellationToken cancellationToken);
+        Task<PropertyTypeDetailDTO> UpdatePropertyTypeAsync(
+            Guid propertyTypeUid,
+            PropertyTypeUpdateDTO propertyTypeUpdateDTO,
+            CancellationToken cancellationToken);
     }
 }

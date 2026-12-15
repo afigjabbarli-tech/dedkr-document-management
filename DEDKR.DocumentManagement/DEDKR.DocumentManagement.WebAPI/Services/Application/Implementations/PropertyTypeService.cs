@@ -34,6 +34,14 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
         {
             if (propertyTypeCreateDTO.parent_uid is Guid parentUid)
             {
+                // Check empty parent UID
+                if (parentUid == Guid.Empty)
+                {
+                    throw new BusinessRuleViolationException(
+                        "Üst əmlak növünün identifikatoru düzgün deyil.");
+                }
+
+                // Check parent existence
                 var parent = await _propertyTypeReadRepository
                     .GetByUidAsync(parentUid, false, cancellationToken);
 
@@ -41,14 +49,15 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
                 {
                     throw new NotFoundException(
                         nameof(PropertyType),
-                        nameof(PropertyType.ParentUid),
+                        nameof(PropertyType.Uid),
                         parentUid);
                 }
 
+                // Check hierarchy level
                 if (parent.ParentUid is not null)
                 {
                     throw new BusinessRuleViolationException(
-                        "Alt kateqoriyaya yeni alt kateqoriya əlavə edilə bilməz.");
+                        "Alt əmlak növünə yeni alt əmlak növü əlavə edilə bilməz.");
                 }
             }
 
@@ -134,12 +143,82 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
             await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
 
-        //public async Task<PropertyTypeDetailDTO> UpdatePropertyTypeAsync(
-        //    Guid propertyTypeUid,
-        //    PropertyTypeUpdateDTO propertyTypeUpdateDTO,
-        //    CancellationToken cancellationToken)
-        //{
+        public async Task<PropertyTypeDetailDTO> UpdatePropertyTypeAsync(
+            Guid propertyTypeUid,
+            PropertyTypeUpdateDTO propertyTypeUpdateDTO,
+            CancellationToken cancellationToken)
+        {
+            var existingPropertyType = await _propertyTypeReadRepository
+                .GetByUidAsync(propertyTypeUid, true, cancellationToken);
 
-        //}
+            if (existingPropertyType is null)
+            {
+                throw new NotFoundException(
+                    nameof(PropertyType),
+                    nameof(PropertyType.Uid),
+                    propertyTypeUid);
+            }
+
+            if (propertyTypeUpdateDTO.parent_uid is Guid parentUid)
+            {
+                // Check empty parent UID
+                if (parentUid == Guid.Empty)
+                {
+                    throw new BusinessRuleViolationException(
+                        "Üst əmlak növünün identifikatoru düzgün deyil.");
+                }
+
+                // Prevent self-referencing
+                if (propertyTypeUid == parentUid)
+                {
+                    throw new BusinessRuleViolationException(
+                        "Əmlak növü özünün üst əmlak növü ola bilməz.");
+                }
+
+                // Check parent existence
+                var parent = await _propertyTypeReadRepository
+                    .GetByUidAsync(parentUid, false, cancellationToken);
+
+                if (parent is null)
+                {
+                    throw new NotFoundException(
+                        nameof(PropertyType),
+                        nameof(PropertyType.Uid),
+                        parentUid);
+                }
+
+                // Check parent hierarchy level
+                if (parent.ParentUid is not null)
+                {
+                    throw new BusinessRuleViolationException(
+                        "Alt əmlak növünə yeni alt əmlak növü əlavə edilə bilməz.");
+                }
+
+                // Check existing child property types
+                var hasChildren = await _propertyTypeReadRepository
+                    .GetAllAsQueryable(false)
+                    .AnyAsync(
+                        data => data.ParentUid == propertyTypeUid,
+                        cancellationToken);
+
+                if (hasChildren)
+                {
+                    throw new BusinessRuleViolationException(
+                        "Alt əmlak növləri olan əmlak növü başqa əmlak növünün altına keçirilə bilməz.");
+                }
+            }
+
+            _mapper.Map(propertyTypeUpdateDTO, existingPropertyType);
+
+            var updatedPropertyType = _propertyTypeWriteRepository
+                .Update(existingPropertyType);
+
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+
+            var propertyTypeDetailDTO = _mapper
+                .Map<PropertyTypeDetailDTO>(updatedPropertyType);
+
+            return propertyTypeDetailDTO;
+        }
     }
 }

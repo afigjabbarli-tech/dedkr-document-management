@@ -26,11 +26,20 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<Guid> CreateSourceCategoryAsync(SourceCategoryCreateDTO sourceCategoryCreateDTO,
+        public async Task<Guid> CreateSourceCategoryAsync(
+            SourceCategoryCreateDTO sourceCategoryCreateDTO,
             CancellationToken cancellationToken)
         {
             if (sourceCategoryCreateDTO.parent_uid is Guid parentUid)
             {
+                // Check empty parent UID
+                if (parentUid == Guid.Empty)
+                {
+                    throw new BusinessRuleViolationException(
+                        "Üst kateqoriyanın identifikatoru düzgün deyil.");
+                }
+
+                // Check parent existence
                 var parent = await _sourceCategoryReadRepository
                     .GetByUidAsync(parentUid, false, cancellationToken);
 
@@ -38,10 +47,11 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
                 {
                     throw new NotFoundException(
                         nameof(SourceCategory),
-                        nameof(SourceCategory.ParentUid),
+                        nameof(SourceCategory.Uid),
                         parentUid);
                 }
 
+                // Check hierarchy level
                 if (parent.ParentUid is not null)
                 {
                     throw new BusinessRuleViolationException(
@@ -53,7 +63,7 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
                 .Map<SourceCategory>(sourceCategoryCreateDTO);
 
             var addedSourceCategory = await _sourceCategoryWriteRepository
-                  .AddAsync(sourceCategory, cancellationToken);
+                .AddAsync(sourceCategory, cancellationToken);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
@@ -147,6 +157,21 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
 
             if (sourceCategoryUpdateDTO.parent_uid is Guid parentUid)
             {
+                // Check empty parent UID
+                if (parentUid == Guid.Empty)
+                {
+                    throw new BusinessRuleViolationException(
+                        "Üst kateqoriyanın identifikatoru düzgün deyil.");
+                }
+
+                // Prevent self-referencing
+                if (sourceCategoryUid == parentUid)
+                {
+                    throw new BusinessRuleViolationException(
+                        "Kateqoriya özünün üst kateqoriyası ola bilməz.");
+                }
+
+                // Check parent existence
                 var parent = await _sourceCategoryReadRepository
                     .GetByUidAsync(parentUid, false, cancellationToken);
 
@@ -154,14 +179,28 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
                 {
                     throw new NotFoundException(
                         nameof(SourceCategory),
-                        nameof(SourceCategory.ParentUid),
+                        nameof(SourceCategory.Uid),
                         parentUid);
                 }
 
+                // Check parent hierarchy level
                 if (parent.ParentUid is not null)
                 {
                     throw new BusinessRuleViolationException(
                         "Alt kateqoriyaya yeni alt kateqoriya əlavə edilə bilməz.");
+                }
+
+                // Check existing child categories
+                var hasChildren = await _sourceCategoryReadRepository
+                    .GetAllAsQueryable(false)
+                    .AnyAsync(
+                        data => data.ParentUid == sourceCategoryUid,
+                        cancellationToken);
+
+                if (hasChildren)
+                {
+                    throw new BusinessRuleViolationException(
+                        "Alt kateqoriyaları olan kateqoriya başqa kateqoriyanın altına keçirilə bilməz.");
                 }
             }
 
