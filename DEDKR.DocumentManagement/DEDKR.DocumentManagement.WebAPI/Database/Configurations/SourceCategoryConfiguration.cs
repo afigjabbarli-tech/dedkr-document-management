@@ -1,4 +1,5 @@
-﻿using DEDKR.DocumentManagement.WebAPI.Entities;
+﻿using DEDKR.DocumentManagement.WebAPI.Database.Seedings;
+using DEDKR.DocumentManagement.WebAPI.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -60,6 +61,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Database.Configurations
             builder.HasIndex(x => x.ParentUid)
                 .HasDatabaseName(
                     "ix_source_categories_parent_uid");
+
+            // Seed data
+            SourceCategorySeeder.Seed(builder);
         }
     }
 }

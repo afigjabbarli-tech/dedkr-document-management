@@ -1,4 +1,5 @@
-﻿using DEDKR.DocumentManagement.WebAPI.Entities;
+﻿using DEDKR.DocumentManagement.WebAPI.Database.Seedings;
+using DEDKR.DocumentManagement.WebAPI.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -87,6 +88,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Database.Configurations
 
             builder.HasIndex(x => x.Abbreviation)
                 .HasDatabaseName("ix_sources_abbreviation");
+
+            // Seed data
+            SourceSeeder.Seed(builder);
         }
     }
 }
