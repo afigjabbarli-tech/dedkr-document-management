@@ -20,6 +20,10 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
                 ISourceService,
                 SourceService>();
 
+            services.AddScoped<
+                IPropertyTypeService,
+                PropertyTypeService>();
+
             return services;
         }
     }

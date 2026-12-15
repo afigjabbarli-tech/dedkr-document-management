@@ -126,6 +126,93 @@ namespace DEDKR.DocumentManagement.WebAPI.Database.Migrations
                     b.ToTable("document_type_storage_institutions", (string)null);
                 });
 
+            modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.PropertyType", b =>
+                {
+                    b.Property<Guid>("Uid")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("uid")
+                        .HasColumnOrder(0)
+                        .HasDefaultValueSql("NEWSEQUENTIALID()");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at")
+                        .HasColumnOrder(2);
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("created_by")
+                        .HasColumnOrder(1);
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("deleted_at")
+                        .HasColumnOrder(6);
+
+                    b.Property<Guid?>("DeletedBy")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("deleted_by")
+                        .HasColumnOrder(5);
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)")
+                        .HasColumnName("description")
+                        .HasColumnOrder(10);
+
+                    b.Property<int>("DisplayOrder")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0)
+                        .HasColumnName("display_order")
+                        .HasColumnOrder(11);
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false)
+                        .HasColumnName("is_deleted")
+                        .HasColumnOrder(7);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)")
+                        .HasColumnName("name")
+                        .HasColumnOrder(9);
+
+                    b.Property<Guid?>("ParentUid")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("parent_uid")
+                        .HasColumnOrder(8);
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at")
+                        .HasColumnOrder(4);
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("updated_by")
+                        .HasColumnOrder(3);
+
+                    b.HasKey("Uid");
+
+                    b.HasIndex("Name")
+                        .HasDatabaseName("ix_property_types_name");
+
+                    b.HasIndex("ParentUid")
+                        .HasDatabaseName("ix_property_types_parent_uid");
+
+                    b.ToTable("property_types", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_property_types_display_order", "[display_order] >= 0");
+
+                            t.HasCheckConstraint("ck_property_types_parent_uid", "[parent_uid] IS NULL OR [parent_uid] <> [uid]");
+                        });
+                });
+
             modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.Source", b =>
                 {
                     b.Property<Guid>("Uid")
@@ -491,6 +578,17 @@ namespace DEDKR.DocumentManagement.WebAPI.Database.Migrations
                     b.Navigation("StorageInstitution");
                 });
 
+            modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.PropertyType", b =>
+                {
+                    b.HasOne("DEDKR.DocumentManagement.WebAPI.Entities.PropertyType", "Parent")
+                        .WithMany("Children")
+                        .HasForeignKey("ParentUid")
+                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .HasConstraintName("fk_property_types_parent_uid");
+
+                    b.Navigation("Parent");
+                });
+
             modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.Source", b =>
                 {
                     b.HasOne("DEDKR.DocumentManagement.WebAPI.Entities.SourceCategory", "SourceCategory")
@@ -519,6 +617,11 @@ namespace DEDKR.DocumentManagement.WebAPI.Database.Migrations
                     b.Navigation("Children");
 
                     b.Navigation("StorageInstitutions");
+                });
+
+            modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.PropertyType", b =>
+                {
+                    b.Navigation("Children");
                 });
 
             modelBuilder.Entity("DEDKR.DocumentManagement.WebAPI.Entities.SourceCategory", b =>

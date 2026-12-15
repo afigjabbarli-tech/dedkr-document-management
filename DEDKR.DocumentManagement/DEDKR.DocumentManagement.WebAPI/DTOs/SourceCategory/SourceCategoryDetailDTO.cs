@@ -1,4 +1,4 @@
-﻿namespace DEDKR.DocumentManagement.WebAPI.DTOs.SourceCategory
+﻿ namespace DEDKR.DocumentManagement.WebAPI.DTOs.SourceCategory
 {
     public class SourceCategoryDetailDTO
     {

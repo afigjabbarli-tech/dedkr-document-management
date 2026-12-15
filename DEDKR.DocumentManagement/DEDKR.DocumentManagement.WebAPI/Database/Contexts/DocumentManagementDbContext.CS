@@ -18,6 +18,15 @@ namespace DEDKR.DocumentManagement.WebAPI.Database.Contexts
         public DbSet<DocumentTypeStorageInstitution> DocumentTypeStorageInstitutions
             => Set<DocumentTypeStorageInstitution>();
 
+        public DbSet<Source> Sources 
+            => Set<Source>();
+
+        public DbSet<SourceCategory> SourceCategories
+            => Set<SourceCategory>();
+
+        public DbSet<PropertyType> PropertyTypes
+            => Set<PropertyType>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
