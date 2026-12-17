@@ -16,13 +16,10 @@ namespace DEDKR.DocumentManagement.WebAPI
             builder.Services.AddSwaggerGen();
 
             // Database
-            builder.Services.AddDatabase(builder.Configuration);
+            builder.Services.AddDatabase();
 
             // Repositories
             builder.Services.AddRepositories();
-
-            // Unit of Work
-            builder.Services.AddUnitOfWork();
 
             // AutoMapper
             builder.Services.AddMappings();

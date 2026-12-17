@@ -1,6 +1,4 @@
-﻿using DEDKR.DocumentManagement.WebAPI.Mappings.Profiles;
-
-namespace DEDKR.DocumentManagement.WebAPI.Extensions
+﻿namespace DEDKR.DocumentManagement.WebAPI.Extensions
 {
     public static class MappingExtensions
     {
@@ -9,7 +7,7 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
         {
             services.AddAutoMapper(
                 cfg => { },
-                typeof(StorageInstitutionProfile).Assembly);
+                typeof(object).Assembly);
 
             return services;
         }

@@ -1,11 +1,5 @@
-﻿using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts.PropertyType;
-using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts.Source;
-using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts.SourceCategory;
-using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts.StorageInstitution;
-using DEDKR.DocumentManagement.WebAPI.Repositories.Implementations.PropertyType;
-using DEDKR.DocumentManagement.WebAPI.Repositories.Implementations.Source;
-using DEDKR.DocumentManagement.WebAPI.Repositories.Implementations.SourceCategory;
-using DEDKR.DocumentManagement.WebAPI.Repositories.Implementations.StorageInstitution;
+﻿using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
+using DEDKR.DocumentManagement.WebAPI.Repositories.Implementations;
 
 namespace DEDKR.DocumentManagement.WebAPI.Extensions
 {
@@ -15,32 +9,24 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
             this IServiceCollection services)
         {
             services.AddScoped<
-                IStorageInstitutionReadRepository,
-                StorageInstitutionReadRepository>();
+                IIssuingAuthorityCategoryRepository,
+                IssuingAuthorityCategoryRepository>();
 
             services.AddScoped<
-                IStorageInstitutionWriteRepository,
-                StorageInstitutionWriteRepository>();
+                IIssuingAuthorityRepository,
+                IssuingAuthorityRepository>();
 
             services.AddScoped<
-                ISourceCategoryReadRepository,
-                SourceCategoryReadRepository>();
+                IStorageLocationRepository,
+                StorageLocationRepository>();
 
             services.AddScoped<
-                ISourceCategoryWriteRepository,
-                SourceCategoryWriteRepository>();
+                IPropertyTypeRepository,
+                PropertyTypeRepository>();
 
             services.AddScoped<
-                ISourceReadRepository,
-                SourceReadRepository>();
-
-            services.AddScoped<
-                ISourceWriteRepository,
-                SourceWriteRepository>();
-
-            services.AddScoped<IPropertyTypeReadRepository, PropertyTypeReadRepository>();
-
-            services.AddScoped<IPropertyTypeWriteRepository, PropertyTypeWriteRepository>();
+                IDocumentTypeRepository, 
+                DocumentTypeRepository>();
 
             return services;
         }

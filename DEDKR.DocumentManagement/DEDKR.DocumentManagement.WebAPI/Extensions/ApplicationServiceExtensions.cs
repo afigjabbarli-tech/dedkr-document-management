@@ -8,21 +8,26 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
         public static IServiceCollection AddApplicationServices(
             this IServiceCollection services)
         {
-            services.AddScoped<
-                IStorageInstitutionService,
-                StorageInstitutionService>();
 
             services.AddScoped<
-                ISourceCategoryService,
-                SourceCategoryService>();
+                IIssuingAuthorityCategoryService,
+                IssuingAuthorityCategoryService>();
 
             services.AddScoped<
-                ISourceService,
-                SourceService>();
+                IIssuingAuthorityService,
+                IssuingAuthorityService>();
+
+            services.AddScoped<
+                IStorageLocationService,
+                StorageLocationService>();
 
             services.AddScoped<
                 IPropertyTypeService,
                 PropertyTypeService>();
+
+            services.AddScoped<
+                IDocumentTypeService,
+                DocumentTypeService>();
 
             return services;
         }
