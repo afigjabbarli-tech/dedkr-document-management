@@ -1,6 +1,7 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Database.Contracts;
 using DEDKR.DocumentManagement.WebAPI.Entities;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
+using System.Data;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 {
@@ -57,6 +58,92 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
             }
 
             return documentTypes;
+        }
+
+        public async Task<bool?> HasChildrenAsync(
+            long documentTypeId,
+            CancellationToken cancellationToken = default)
+        {
+            const string query = """
+                SELECT CAST(
+                    CASE WHEN EXISTS
+                    (
+                        SELECT 1
+                        FROM dbo.DIC_DOCUMENT_TYPES AS C
+                        WHERE C.PARENT_DOCUMENT_TYPE_ID = D.DOCUMENT_TYPE_ID
+                    )
+                    THEN 1 ELSE 0 END
+                AS BIT)
+                FROM dbo.DIC_DOCUMENT_TYPES AS D
+                WHERE D.DOCUMENT_TYPE_ID = @DocumentTypeId;
+                """;
+
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
+
+            await connection.OpenAsync(cancellationToken);
+
+            await using var command = connection.CreateCommand();
+
+            command.CommandText = query;
+
+            command.Parameters.Add(
+                "@DocumentTypeId",
+                SqlDbType.BigInt).Value = documentTypeId;
+
+            var result = await command.ExecuteScalarAsync(cancellationToken);
+
+            return result is bool hasChildren
+                ? hasChildren
+                : null;
+        }
+
+        public async Task<DocumentType?> GetByIdAsync(
+            long documentTypeId,
+            CancellationToken cancellationToken = default)
+                {
+                    const string query = """
+                SELECT
+                    DOCUMENT_TYPE_ID,
+                    PARENT_DOCUMENT_TYPE_ID,
+                    NAME
+                FROM dbo.DIC_DOCUMENT_TYPES
+                WHERE DOCUMENT_TYPE_ID = @DocumentTypeId;
+                """;
+
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
+
+            await connection.OpenAsync(cancellationToken);
+
+            await using var command = connection.CreateCommand();
+
+            command.CommandText = query;
+
+            command.Parameters.Add(
+                "@DocumentTypeId",
+                SqlDbType.BigInt).Value = documentTypeId;
+
+            await using var reader =
+                await command.ExecuteReaderAsync(cancellationToken);
+
+            if (!await reader.ReadAsync(cancellationToken))
+            {
+                return null;
+            }
+
+            return new DocumentType
+            {
+                Id = reader.GetInt64(0),
+
+                ParentId = reader.IsDBNull(1)
+                    ? null
+                    : reader.GetInt64(1),
+
+                Name = reader.IsDBNull(2)
+                    ? null
+                    : reader.GetString(2)
+            };
         }
     }
 }

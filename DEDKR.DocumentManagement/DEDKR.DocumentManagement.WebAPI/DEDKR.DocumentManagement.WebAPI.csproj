@@ -24,7 +24,6 @@
 
   <ItemGroup>
     <Folder Include="Exceptions\Domain\" />
-    <Folder Include="Mappings\Profiles\" />
   </ItemGroup>
 
 </Project>

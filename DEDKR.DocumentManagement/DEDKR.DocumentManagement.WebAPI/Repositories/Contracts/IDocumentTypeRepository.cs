@@ -6,5 +6,13 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
     {
         Task<List<DocumentType>> GetAllDocumentTypesAsync(
             CancellationToken cancellationToken = default);
+
+        Task<bool?> HasChildrenAsync(
+            long documentTypeId,
+            CancellationToken cancellationToken = default);
+
+        Task<DocumentType?> GetByIdAsync(
+            long documentTypeId,
+            CancellationToken cancellationToken = default);
     }
 }

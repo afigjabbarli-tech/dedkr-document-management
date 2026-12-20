@@ -29,6 +29,14 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
                 IDocumentTypeService,
                 DocumentTypeService>();
 
+            services.AddScoped<
+                ITerritorialUnitService,
+                TerritorialUnitService>();
+
+            services.AddScoped<
+                IDocumentService,
+                DocumentService>();
+
             return services;
         }
     }
