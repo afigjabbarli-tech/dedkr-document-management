@@ -16,7 +16,6 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
         }
 
         [HttpPost("store")]
-        [Consumes("multipart/form-data")]
         public async Task<IActionResult> Store(
             [FromForm] DocumentCreateDTO documentCreateDTO,
             CancellationToken cancellationToken)

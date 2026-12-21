@@ -16,6 +16,10 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
         private readonly IIndividualRepository _individualRepository;
         private readonly ILegalEntityRepository _legalEntityRepository;
         private readonly IDocumentPersonRepository _documentPersonRepository;
+        private readonly IPropertyTypeRepository _propertyTypeRepository;
+        private readonly ITerritorialUnitRepository _territorialUnitRepository;
+        private readonly IPropertyDetailRepository _propertyDetailRepository;
+        private readonly IPropertyTechnicalDetailRepository _propertyTechnicalDetailRepository;
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _unitOfWork;
         private readonly ILogger<DocumentService> _logger;
@@ -29,7 +33,11 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
             IDocumentPersonRepository documentPersonRepository,
             IMapper mapper,
             IUnitOfWork unitOfWork,
-            ILogger<DocumentService> logger)
+            ILogger<DocumentService> logger,
+            IPropertyTypeRepository propertyTypeRepository,
+            ITerritorialUnitRepository territorialUnitRepository,
+            IPropertyDetailRepository propertyDetailRepository,
+            IPropertyTechnicalDetailRepository propertyTechnicalDetailRepository)
         {
             _documentTypeRepository = documentTypeRepository;
             _documentRepository = documentRepository;
@@ -40,6 +48,10 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
             _mapper = mapper;
             _unitOfWork = unitOfWork;
             _logger = logger;
+            _propertyTypeRepository = propertyTypeRepository;
+            _territorialUnitRepository = territorialUnitRepository;
+            _propertyDetailRepository = propertyDetailRepository;
+            _propertyTechnicalDetailRepository = propertyTechnicalDetailRepository;
         }
 
         public async Task<long> CreateDocumentAsync(
@@ -56,6 +68,12 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
             // Person validation
             await ValidatePersonsAsync(
                 documentCreateDTO.persons,
+                cancellationToken);
+
+            // Property validation
+            await ValidatePropertyDetailAsync(
+                documentCreateDTO.document_type_id,
+                documentCreateDTO.property_detail,
                 cancellationToken);
 
             // Document mapping
@@ -76,7 +94,15 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
                     documentCreateDTO.persons,
                     cancellationToken);
 
-                // Property details
+                // Property and technical details
+                if (documentCreateDTO.property_detail is not null)
+                {
+                    await CreatePropertyDetailAsync(
+                        documentId,
+                        documentCreateDTO.property_detail,
+                        cancellationToken);
+                }
+
 
                 // Property technical details
 
@@ -105,6 +131,39 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
                 }
 
                 throw;
+            }
+        }
+
+        private async Task CreatePropertyDetailAsync(
+            long documentId,
+            PropertyDetailCreateDTO propertyDetailCreateDTO,
+            CancellationToken cancellationToken)
+        {
+            // Property detail mapping
+            var propertyDetail = _mapper.Map<PropertyDetail>(
+                propertyDetailCreateDTO);
+
+            propertyDetail.DocumentId = documentId;
+
+            // Add property detail
+            var propertyDetailId = await _propertyDetailRepository
+                .AddPropertyDetailAsync(
+                    propertyDetail,
+                    cancellationToken);
+
+            // Property technical details
+            if (propertyDetailCreateDTO.technical_details is not null)
+            {
+                var technicalDetail =
+                    _mapper.Map<PropertyTechnicalDetail>(
+                        propertyDetailCreateDTO.technical_details);
+
+                technicalDetail.PropertyDetailId = propertyDetailId;
+
+                await _propertyTechnicalDetailRepository
+                    .AddPropertyTechnicalDetailAsync(
+                        technicalDetail,
+                        cancellationToken);
             }
         }
 
@@ -257,6 +316,59 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
                     .AddDocumentPersonAsync(
                         documentPerson,
                         cancellationToken);
+            }
+        }
+
+        private async Task ValidatePropertyDetailAsync(long documentTypeId,
+            PropertyDetailCreateDTO? propertyDetail,
+            CancellationToken cancellationToken)
+        {
+            if (propertyDetail is null)
+            {
+                return;
+            }
+
+            // Property type validation
+            var propertyType = await _propertyTypeRepository
+                .GetByIdAsync(
+                    propertyDetail.property_type_id,
+                    cancellationToken);
+
+            if (propertyType is null)
+            {
+                throw new KeyNotFoundException(
+                    "Əmlak növü tapılmadı.");
+            }
+
+            // Territorial unit validation
+            var territorialUnit = await _territorialUnitRepository
+                .GetByIdAsync(
+                    propertyDetail.territorial_unit_id,
+                    cancellationToken);
+
+            if (territorialUnit is null)
+            {
+                throw new KeyNotFoundException(
+                    "İnzibati ərazi vahidi tapılmadı.");
+            }
+
+            // Document type and property type relationship validation
+            var isAllowed = await _propertyTypeRepository
+                .IsAllowedForDocumentTypeAsync(
+                    propertyDetail.property_type_id,
+                    documentTypeId,
+                    cancellationToken);
+
+            if (!isAllowed)
+            {
+                throw new InvalidOperationException(
+                    "Seçilmiş əmlak növü sənəd növünə uyğun deyil.");
+            }
+
+            // Property technical details validation
+            if (propertyDetail.technical_details is null)
+            {
+                return;
             }
         }
     }

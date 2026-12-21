@@ -56,6 +56,14 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
                 IPersonTypeRepository,
                 PersonTypeRepository>();
 
+            services.AddScoped<
+                IPropertyDetailRepository,
+                PropertyDetailRepository>();
+
+            services.AddScoped<
+                IPropertyTechnicalDetailRepository,
+                PropertyTechnicalDetailRepository>();
+
             return services;
         }
     }

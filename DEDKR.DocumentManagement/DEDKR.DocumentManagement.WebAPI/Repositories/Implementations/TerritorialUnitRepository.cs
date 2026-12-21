@@ -1,6 +1,8 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Database.Contracts;
 using DEDKR.DocumentManagement.WebAPI.DTOs.TerritorialUnit;
+using DEDKR.DocumentManagement.WebAPI.Entities;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
+using Microsoft.AspNetCore.Connections;
 using System.Data;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
@@ -144,6 +146,57 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
             }
 
             return response;
+        }
+
+        public async Task<TerritorialUnit?> GetByIdAsync(
+    long territorialUnitId,
+    CancellationToken cancellationToken = default)
+        {
+            const string query = """
+        SELECT
+            TERRITORIAL_UNIT_ID,
+            PARENT_TERRITORIAL_UNIT_ID,
+            TERRITORIAL_UNIT_TYPE_ID,
+            NAME
+        FROM dbo.DIC_TERRITORIAL_UNITS
+        WHERE TERRITORIAL_UNIT_ID = @TerritorialUnitId;
+        """;
+
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
+
+            await connection.OpenAsync(cancellationToken);
+
+            await using var command = connection.CreateCommand();
+
+            command.CommandText = query;
+
+            command.Parameters.Add(
+                "@TerritorialUnitId",
+                SqlDbType.BigInt).Value = territorialUnitId;
+
+            await using var reader =
+                await command.ExecuteReaderAsync(cancellationToken);
+
+            if (!await reader.ReadAsync(cancellationToken))
+            {
+                return null;
+            }
+
+            return new TerritorialUnit
+            {
+                Id = reader.GetInt64(0),
+
+                ParentTerritorialUnitId = reader.IsDBNull(1)
+                    ? null
+                    : reader.GetInt64(1),
+
+                TerritorialUnitTypeId = reader.GetInt64(2),
+
+                Name = reader.IsDBNull(3)
+                    ? null
+                    : reader.GetString(3)
+            };
         }
     }
 }
