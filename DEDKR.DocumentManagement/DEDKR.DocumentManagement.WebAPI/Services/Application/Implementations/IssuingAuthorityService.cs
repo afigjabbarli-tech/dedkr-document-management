@@ -18,20 +18,20 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
         }
 
         public async Task<List<IssuingAuthorityOptionDTO>> GetIssuingAuthorityOptionsAsync(
+            string? search = null,
             CancellationToken cancellationToken = default)
         {
             var issuingAuthorities =
-                await _issuingAuthorityRepository
-                    .GetIssuingAuthorityOptionsAsync(cancellationToken);
+                await _issuingAuthorityRepository.GetOptionsAsync(
+                    search,
+                    cancellationToken);
 
-            return issuingAuthorities
-                .Select(data => new IssuingAuthorityOptionDTO
-                {
-                    Id = data.Id,
-                    CategoryId = data.CategoryId,
-                    Name = data.Name
-                })
-                .ToList();
+            return issuingAuthorities.Select(x => new IssuingAuthorityOptionDTO
+            {
+                Id = x.Id,
+                CategoryId = x.CategoryId,
+                Name = x.Name
+            }).ToList();
         }
     }
 }

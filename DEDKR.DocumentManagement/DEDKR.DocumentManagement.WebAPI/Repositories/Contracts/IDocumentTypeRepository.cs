@@ -14,5 +14,10 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
         Task<DocumentType?> GetByIdAsync(
             long documentTypeId,
             CancellationToken cancellationToken = default);
+
+        Task<List<DocumentType>> GetOptionsAsync(
+            long? parentId = null,
+            string? search = null,
+            CancellationToken cancellationToken = default);
     }
 }

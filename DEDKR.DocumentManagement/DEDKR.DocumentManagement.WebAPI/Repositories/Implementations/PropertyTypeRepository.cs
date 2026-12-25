@@ -15,7 +15,8 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
             _connectionFactory = connectionFactory;
         }
 
-        public async Task<List<PropertyType>> GetPropertyTypeOptionsAsync(
+        public async Task<List<PropertyType>> GetOptionsAsync(
+            string? search = null,
             CancellationToken cancellationToken = default)
         {
             const string query = """
@@ -23,6 +24,11 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
                     PROPERTY_TYPE_ID,
                     NAME
                 FROM dbo.DIC_PROPERTY_TYPES
+                WHERE
+                (
+                    @Search IS NULL
+                    OR NAME LIKE N'%' + @Search + N'%' ESCAPE N'~'
+                )
                 ORDER BY PROPERTY_TYPE_ID;
                 """;
 
@@ -37,6 +43,25 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 
             command.CommandText = query;
 
+            search = string.IsNullOrWhiteSpace(search)
+                ? null
+                : search.Trim();
+
+            if (search is not null)
+            {
+                search = search
+                    .Replace("~", "~~")
+                    .Replace("%", "~%")
+                    .Replace("_", "~_")
+                    .Replace("[", "~[");
+            }
+
+            command.Parameters.Add(
+                "@Search",
+                SqlDbType.NVarChar,
+                500).Value =
+                    (object?)search ?? DBNull.Value;
+
             await using var reader =
                 await command.ExecuteReaderAsync(cancellationToken);
 
@@ -45,6 +70,7 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
                 propertyTypes.Add(new PropertyType
                 {
                     Id = reader.GetInt64(0),
+
                     Name = reader.IsDBNull(1)
                         ? null
                         : reader.GetString(1)

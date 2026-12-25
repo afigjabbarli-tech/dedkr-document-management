@@ -7,24 +7,29 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
     public class DocumentTypeService : IDocumentTypeService
     {
         private readonly IDocumentTypeRepository _documentTypeRepository;
-        public DocumentTypeService(IDocumentTypeRepository documentTypeRepository)
+
+        public DocumentTypeService(
+            IDocumentTypeRepository documentTypeRepository)
         {
-              _documentTypeRepository = documentTypeRepository;
+            _documentTypeRepository = documentTypeRepository;
         }
 
         public async Task<List<DocumentTypeOptionDTO>> GetDocumentTypeOptionsAsync(
-            CancellationToken cancellationToken)
+            long? parentId = null,
+            string? search = null,
+            CancellationToken cancellationToken = default)
         {
-            var documentTypes = await _documentTypeRepository
-                .GetAllDocumentTypesAsync(cancellationToken);
+            var documentTypes =
+                await _documentTypeRepository.GetOptionsAsync(
+                    parentId,
+                    search,
+                    cancellationToken);
 
-            var options = documentTypes.Select(dt => new DocumentTypeOptionDTO
+            return documentTypes.Select(x => new DocumentTypeOptionDTO
             {
-                Id = dt.Id,
-                Name = dt.Name,
+                Id = x.Id,
+                Name = x.Name
             }).ToList();
-
-            return options;
         }
     }
 }

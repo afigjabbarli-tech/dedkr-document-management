@@ -1,4 +1,4 @@
-﻿using DEDKR.DocumentManagement.WebAPI.Mappings.Profiles;
+﻿using DEDKR.DocumentManagement.WebAPI.MappingProfiles;
 
 namespace DEDKR.DocumentManagement.WebAPI.Extensions
 {

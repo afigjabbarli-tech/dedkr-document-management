@@ -8,21 +8,21 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
     public class DocumentTypesController : ControllerBase
     {
         private readonly IDocumentTypeService _documentTypeService;
-
-        public DocumentTypesController(
-            IDocumentTypeService documentTypeService)
+        public DocumentTypesController(IDocumentTypeService documentTypeService)
         {
             _documentTypeService = documentTypeService;
         }
 
         [HttpGet("show-options")]
-        public async Task<IActionResult> ShowOptions(
-            CancellationToken cancellationToken)
+        public async Task<IActionResult> ShowOptions([FromQuery] long? parentId = null,
+            [FromQuery] string? search = null, CancellationToken cancellationToken = default)
         {
-            var options = await _documentTypeService
-                .GetDocumentTypeOptionsAsync(cancellationToken);
+            var result = await _documentTypeService.GetDocumentTypeOptionsAsync(
+                parentId,
+                search,
+                cancellationToken);
 
-            return Ok(options);
+            return Ok(result);
         }
     }
 }
