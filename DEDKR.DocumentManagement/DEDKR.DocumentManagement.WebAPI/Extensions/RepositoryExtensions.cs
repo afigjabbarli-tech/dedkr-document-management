@@ -64,6 +64,10 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
                 IPropertyTechnicalDetailRepository,
                 PropertyTechnicalDetailRepository>();
 
+            services.AddScoped<
+    IDocumentTypeFieldRepository,
+    DocumentTypeFieldRepository>();
+
             return services;
         }
     }
