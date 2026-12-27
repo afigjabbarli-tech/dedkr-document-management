@@ -1,68 +1,68 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Database.Contracts;
 using DEDKR.DocumentManagement.WebAPI.Entities;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
+using Microsoft.Data.SqlClient;
 using System.Data;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 {
     public class LegalEntityRepository : ILegalEntityRepository
     {
-        private readonly ISqlSession _sqlSession;
+        private readonly ISqlConnectionFactory _sqlConnectionFactory;
 
-        public LegalEntityRepository(ISqlSession sqlSession)
+        public LegalEntityRepository(
+            ISqlConnectionFactory sqlConnectionFactory)
         {
-            _sqlSession = sqlSession;
+            _sqlConnectionFactory = sqlConnectionFactory;
         }
 
-        public async Task<long> AddLegalEntityAsync(
-            LegalEntity legalEntity,
+        // VÖEN əsasında hüquqi şəxsin məlumatlarını əldə edir.
+        public async Task<LegalEntity?> GetLegalEntityByTinAsync(
+            string tin,
             CancellationToken cancellationToken = default)
         {
-            const string query = """
-                INSERT INTO dbo.TBL_LEGAL_ENTITIES
-                (
-                    FULL_NAME,
-                    TIN,
-                    ADDRESS
-                )
-                VALUES
-                (
-                    @FullName,
-                    @Tin,
-                    @Address
-                );
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
 
-                SELECT CAST(SCOPE_IDENTITY() AS BIGINT);
-                """;
+            await using var command = new SqlCommand(
+                "dbo.USP_GET_LEGAL_ENTITY_BY_TIN",
+                connection);
 
-            await using var command =
-                _sqlSession.Connection.CreateCommand();
+            command.CommandType = CommandType.StoredProcedure;
 
-            command.Transaction = _sqlSession.Transaction;
-            command.CommandText = query;
+            command.Parameters.Add("@TIN", SqlDbType.NVarChar, -1)
+                .Value = tin;
 
-            command.Parameters.Add(
-                "@FullName",
-                SqlDbType.NVarChar, -1).Value =
-                    (object?)legalEntity.FullName ?? DBNull.Value;
+            await connection.OpenAsync(cancellationToken);
 
-            command.Parameters.Add(
-                "@Tin",
-                SqlDbType.NVarChar, -1).Value =
-                    (object?)legalEntity.Tin ?? DBNull.Value;
+            await using var reader =
+                await command.ExecuteReaderAsync(cancellationToken);
 
-            command.Parameters.Add(
-                "@Address",
-                SqlDbType.NVarChar, -1).Value =
-                    (object?)legalEntity.Address ?? DBNull.Value;
+            if (!await reader.ReadAsync(cancellationToken))
+                return null;
 
-            var result = await command
-                .ExecuteScalarAsync(cancellationToken);
+            var legalEntity = new LegalEntity
+            {
+                PersonId = reader.GetInt64(
+                    reader.GetOrdinal("PERSON_ID")),
 
-            return result is long id
-                ? id
-                : throw new InvalidOperationException(
-                    "Hüquqi şəxsin ID-si alınmadı.");
+                PersonTypeId = reader.GetInt64(
+                    reader.GetOrdinal("PERSON_TYPE_ID")),
+
+                Name = reader["NAME"] as string,
+
+                Tin = reader["TIN"] as string,
+
+                Address = reader["ADDRESS"] as string
+            };
+
+            if (await reader.ReadAsync(cancellationToken))
+            {
+                throw new InvalidOperationException(
+                    "Eyni VÖEN-ə uyğun bir neçə hüquqi şəxs tapıldı.");
+            }
+
+            return legalEntity;
         }
     }
 }

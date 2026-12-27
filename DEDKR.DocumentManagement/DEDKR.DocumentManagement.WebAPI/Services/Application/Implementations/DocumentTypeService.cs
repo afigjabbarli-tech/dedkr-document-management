@@ -1,4 +1,6 @@
-﻿using DEDKR.DocumentManagement.WebAPI.DTOs.DocumentType;
+﻿using AutoMapper;
+using DEDKR.DocumentManagement.WebAPI.DTOs.DocumentType;
+using DEDKR.DocumentManagement.WebAPI.Exceptions.Application;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
 using DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts;
 
@@ -7,29 +9,73 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
     public class DocumentTypeService : IDocumentTypeService
     {
         private readonly IDocumentTypeRepository _documentTypeRepository;
+        private readonly IMapper _mapper;
 
         public DocumentTypeService(
-            IDocumentTypeRepository documentTypeRepository)
+            IDocumentTypeRepository documentTypeRepository,
+            IMapper mapper)
         {
             _documentTypeRepository = documentTypeRepository;
+            _mapper = mapper;
         }
 
-        public async Task<List<DocumentTypeOptionDTO>> GetDocumentTypeOptionsAsync(
-            long? parentId = null,
-            string? search = null,
+        public async Task<List<MainDocumentTypeOptionDTO>> GetMainDocumentTypeOptionsAsync(
+            string? search,
             CancellationToken cancellationToken = default)
         {
-            var documentTypes =
-                await _documentTypeRepository.GetOptionsAsync(
-                    parentId,
+            return await _documentTypeRepository
+                .GetMainDocumentTypeOptionsAsync(search, cancellationToken);
+        }
+
+        public async Task<List<SubDocumentTypeOptionDTO>> GetSubDocumentTypeOptionsAsync(
+            long parentDocumentTypeId,
+            string? search,
+            CancellationToken cancellationToken = default)
+        {
+            return await _documentTypeRepository
+                .GetSubDocumentTypeOptionsAsync(
+                    parentDocumentTypeId,
                     search,
                     cancellationToken);
+        }
 
-            return documentTypes.Select(x => new DocumentTypeOptionDTO
+        public async Task<DocumentDateRuleDTO> GetDocumentDateRuleAsync(
+            long documentTypeId,
+            CancellationToken cancellationToken = default)
+        {
+            var documentDateRule = await _documentTypeRepository
+                .GetDocumentDateRuleAsync(
+                    documentTypeId,
+                    cancellationToken);
+
+            if (documentDateRule is null)
             {
-                Id = x.Id,
-                Name = x.Name
-            }).ToList();
+                throw new NotFoundException(
+                    "Seçilmiş sənəd növünə uyğun tarix qaydası tapılmadı.");
+            }
+
+            return new DocumentDateRuleDTO
+            {
+                is_required = documentDateRule.IsRequired
+            };
+        }
+
+        public async Task<DocumentNumberRuleDTO> GetDocumentNumberRuleAsync(
+            long documentTypeId,
+            CancellationToken cancellationToken = default)
+        {
+            var documentNumberRule = await _documentTypeRepository
+                .GetDocumentNumberRuleAsync(
+                    documentTypeId,
+                    cancellationToken);
+
+            if (documentNumberRule is null)
+            {
+                throw new NotFoundException(
+                    "Seçilmiş sənəd növünə uyğun sənəd nömrəsi qaydası tapılmadı.");
+            }
+
+            return _mapper.Map<DocumentNumberRuleDTO>(documentNumberRule);
         }
     }
 }

@@ -1,23 +1,26 @@
-﻿using DEDKR.DocumentManagement.WebAPI.Entities;
+﻿using DEDKR.DocumentManagement.WebAPI.DTOs.DocumentType;
+using DEDKR.DocumentManagement.WebAPI.Entities;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
 {
     public interface IDocumentTypeRepository
     {
-        Task<List<DocumentType>> GetAllDocumentTypesAsync(
+        Task<List<MainDocumentTypeOptionDTO>> GetMainDocumentTypeOptionsAsync(
+            string? search,
             CancellationToken cancellationToken = default);
 
-        Task<bool?> HasChildrenAsync(
+        Task<List<SubDocumentTypeOptionDTO>> GetSubDocumentTypeOptionsAsync(
+            long parentDocumentTypeId,
+            string? search,
+            CancellationToken cancellationToken = default);
+
+        Task<DocumentDateRule?> GetDocumentDateRuleAsync(
             long documentTypeId,
             CancellationToken cancellationToken = default);
 
-        Task<DocumentType?> GetByIdAsync(
+        // Seçilmiş sənəd növünə uyğun sənəd nömrəsi qaydasını qaytarır.
+        Task<DocumentNumberRule?> GetDocumentNumberRuleAsync(
             long documentTypeId,
-            CancellationToken cancellationToken = default);
-
-        Task<List<DocumentType>> GetOptionsAsync(
-            long? parentId = null,
-            string? search = null,
             CancellationToken cancellationToken = default);
     }
 }

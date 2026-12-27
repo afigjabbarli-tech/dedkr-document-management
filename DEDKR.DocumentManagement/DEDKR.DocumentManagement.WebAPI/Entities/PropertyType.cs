@@ -2,7 +2,13 @@
 {
     public class PropertyType
     {
-        public long Id { get; set; }
-        public string? Name { get; set; }
+        // Şəxs növünün unikal identifikatoru.
+        public long PersonTypeId { get; set; }
+
+        // Şəxs növünün adı.
+        public string Name { get; set; } = null!;
+
+        // Şəxs növü haqqında əlavə məlumat.
+        public string? Description { get; set; }
     }
 }

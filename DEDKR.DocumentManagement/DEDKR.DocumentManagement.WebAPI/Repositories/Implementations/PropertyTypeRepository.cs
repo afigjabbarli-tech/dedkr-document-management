@@ -1,166 +1,166 @@
-﻿using DEDKR.DocumentManagement.WebAPI.Database.Contracts;
-using DEDKR.DocumentManagement.WebAPI.Entities;
-using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
-using System.Data;
+﻿//using dedkr.documentmanagement.webapi.database.contracts;
+//using dedkr.documentmanagement.webapi.entities;
+//using dedkr.documentmanagement.webapi.repositories.contracts;
+//using system.data;
 
-namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
-{
-    public class PropertyTypeRepository : IPropertyTypeRepository
-    {
-        private readonly ISqlConnectionFactory _connectionFactory;
+//namespace dedkr.documentmanagement.webapi.repositories.implementations
+//{
+//    public class propertytyperepository : ipropertytyperepository
+//    {
+//        private readonly isqlconnectionfactory _connectionfactory;
 
-        public PropertyTypeRepository(
-            ISqlConnectionFactory connectionFactory)
-        {
-            _connectionFactory = connectionFactory;
-        }
+//        public propertytyperepository(
+//            isqlconnectionfactory connectionfactory)
+//        {
+//            _connectionfactory = connectionfactory;
+//        }
 
-        public async Task<List<PropertyType>> GetOptionsAsync(
-            string? search = null,
-            CancellationToken cancellationToken = default)
-        {
-            const string query = """
-                SELECT
-                    PROPERTY_TYPE_ID,
-                    NAME
-                FROM dbo.DIC_PROPERTY_TYPES
-                WHERE
-                (
-                    @Search IS NULL
-                    OR NAME LIKE N'%' + @Search + N'%' ESCAPE N'~'
-                )
-                ORDER BY PROPERTY_TYPE_ID;
-                """;
+//        public async task<list<propertytype>> getoptionsasync(
+//            string? search = null,
+//            cancellationtoken cancellationtoken = default)
+//        {
+//            const string query = """
+//                select
+//                    property_type_id,
+//                    name
+//                from dbo.dic_property_types
+//                where
+//                (
+//                    @search is null
+//                    or name like n'%' + @search + n'%' escape n'~'
+//                )
+//                order by property_type_id;
+//                """;
 
-            var propertyTypes = new List<PropertyType>();
+//            var propertytypes = new list<propertytype>();
 
-            await using var connection =
-                _connectionFactory.CreateConnection();
+//            await using var connection =
+//                _connectionfactory.createconnection();
 
-            await connection.OpenAsync(cancellationToken);
+//            await connection.openasync(cancellationtoken);
 
-            await using var command = connection.CreateCommand();
+//            await using var command = connection.createcommand();
 
-            command.CommandText = query;
+//            command.commandtext = query;
 
-            search = string.IsNullOrWhiteSpace(search)
-                ? null
-                : search.Trim();
+//            search = string.isnullorwhitespace(search)
+//                ? null
+//                : search.trim();
 
-            if (search is not null)
-            {
-                search = search
-                    .Replace("~", "~~")
-                    .Replace("%", "~%")
-                    .Replace("_", "~_")
-                    .Replace("[", "~[");
-            }
+//            if (search is not null)
+//            {
+//                search = search
+//                    .replace("~", "~~")
+//                    .replace("%", "~%")
+//                    .replace("_", "~_")
+//                    .replace("[", "~[");
+//            }
 
-            command.Parameters.Add(
-                "@Search",
-                SqlDbType.NVarChar,
-                500).Value =
-                    (object?)search ?? DBNull.Value;
+//            command.parameters.add(
+//                "@search",
+//                sqldbtype.nvarchar,
+//                500).value =
+//                    (object?)search ?? dbnull.value;
 
-            await using var reader =
-                await command.ExecuteReaderAsync(cancellationToken);
+//            await using var reader =
+//                await command.executereaderasync(cancellationtoken);
 
-            while (await reader.ReadAsync(cancellationToken))
-            {
-                propertyTypes.Add(new PropertyType
-                {
-                    Id = reader.GetInt64(0),
+//            while (await reader.readasync(cancellationtoken))
+//            {
+//                propertytypes.add(new propertytype
+//                {
+//                    id = reader.getint64(0),
 
-                    Name = reader.IsDBNull(1)
-                        ? null
-                        : reader.GetString(1)
-                });
-            }
+//                    name = reader.isdbnull(1)
+//                        ? null
+//                        : reader.getstring(1)
+//                });
+//            }
 
-            return propertyTypes;
-        }
+//            return propertytypes;
+//        }
 
-        public async Task<PropertyType?> GetByIdAsync(
-    long propertyTypeId,
-    CancellationToken cancellationToken = default)
-        {
-            const string query = """
-        SELECT
-            PROPERTY_TYPE_ID,
-            NAME
-        FROM dbo.DIC_PROPERTY_TYPES
-        WHERE PROPERTY_TYPE_ID = @PropertyTypeId;
-        """;
+//        public async task<propertytype?> getbyidasync(
+//    long propertytypeid,
+//    cancellationtoken cancellationtoken = default)
+//        {
+//            const string query = """
+//        select
+//            property_type_id,
+//            name
+//        from dbo.dic_property_types
+//        where property_type_id = @propertytypeid;
+//        """;
 
-            await using var connection =
-                _connectionFactory.CreateConnection();
+//            await using var connection =
+//                _connectionfactory.createconnection();
 
-            await connection.OpenAsync(cancellationToken);
+//            await connection.openasync(cancellationtoken);
 
-            await using var command = connection.CreateCommand();
+//            await using var command = connection.createcommand();
 
-            command.CommandText = query;
+//            command.commandtext = query;
 
-            command.Parameters.Add(
-                "@PropertyTypeId",
-                SqlDbType.BigInt).Value = propertyTypeId;
+//            command.parameters.add(
+//                "@propertytypeid",
+//                sqldbtype.bigint).value = propertytypeid;
 
-            await using var reader =
-                await command.ExecuteReaderAsync(cancellationToken);
+//            await using var reader =
+//                await command.executereaderasync(cancellationtoken);
 
-            if (!await reader.ReadAsync(cancellationToken))
-            {
-                return null;
-            }
+//            if (!await reader.readasync(cancellationtoken))
+//            {
+//                return null;
+//            }
 
-            return new PropertyType
-            {
-                Id = reader.GetInt64(0),
-                Name = reader.IsDBNull(1)
-                    ? null
-                    : reader.GetString(1)
-            };
-        }
+//            return new propertytype
+//            {
+//                id = reader.getint64(0),
+//                name = reader.isdbnull(1)
+//                    ? null
+//                    : reader.getstring(1)
+//            };
+//        }
 
-        public async Task<bool> IsAllowedForDocumentTypeAsync(
-    long propertyTypeId,
-    long documentTypeId,
-    CancellationToken cancellationToken = default)
-        {
-            const string query = """
-        SELECT CAST(
-            CASE WHEN EXISTS
-            (
-                SELECT 1
-                FROM dbo.TBL_DOCUMENT_TYPE_PROPERTY_TYPES
-                WHERE PROPERTY_TYPE_ID = @PropertyTypeId
-                  AND DOCUMENT_TYPE_ID = @DocumentTypeId
-            )
-            THEN 1 ELSE 0 END
-        AS BIT);
-        """;
+//        public async task<bool> isallowedfordocumenttypeasync(
+//    long propertytypeid,
+//    long documenttypeid,
+//    cancellationtoken cancellationtoken = default)
+//        {
+//            const string query = """
+//        select cast(
+//            case when exists
+//            (
+//                select 1
+//                from dbo.tbl_document_type_property_types
+//                where property_type_id = @propertytypeid
+//                  and document_type_id = @documenttypeid
+//            )
+//            then 1 else 0 end
+//        as bit);
+//        """;
 
-            await using var connection =
-                _connectionFactory.CreateConnection();
+//            await using var connection =
+//                _connectionfactory.createconnection();
 
-            await connection.OpenAsync(cancellationToken);
+//            await connection.openasync(cancellationtoken);
 
-            await using var command = connection.CreateCommand();
+//            await using var command = connection.createcommand();
 
-            command.CommandText = query;
+//            command.commandtext = query;
 
-            command.Parameters.Add(
-                "@PropertyTypeId",
-                SqlDbType.BigInt).Value = propertyTypeId;
+//            command.parameters.add(
+//                "@propertytypeid",
+//                sqldbtype.bigint).value = propertytypeid;
 
-            command.Parameters.Add(
-                "@DocumentTypeId",
-                SqlDbType.BigInt).Value = documentTypeId;
+//            command.parameters.add(
+//                "@documenttypeid",
+//                sqldbtype.bigint).value = documenttypeid;
 
-            var result = await command
-                .ExecuteScalarAsync(cancellationToken);
+//            var result = await command
+//                .executescalarasync(cancellationtoken);
 
-            return (bool)result!;
-        }
-    }
-}
+//            return (bool)result!;
+//        }
+//    }
+//}

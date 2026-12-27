@@ -4,8 +4,7 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
 {
     public interface IPersonTypeRepository
     {
-        Task<PersonType?> GetByIdAsync(
-            long personTypeId,
+        Task<List<PersonType>> GetPersonTypeOptionsAsync(
             CancellationToken cancellationToken = default);
     }
 }

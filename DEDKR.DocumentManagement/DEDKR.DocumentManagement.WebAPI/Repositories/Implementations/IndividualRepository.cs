@@ -1,90 +1,90 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Database.Contracts;
 using DEDKR.DocumentManagement.WebAPI.Entities;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
+using Microsoft.Data.SqlClient;
 using System.Data;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 {
     public class IndividualRepository : IIndividualRepository
     {
-        private readonly ISqlSession _sqlSession;
+        private readonly ISqlConnectionFactory _sqlConnectionFactory;
 
-        public IndividualRepository(ISqlSession sqlSession)
+        public IndividualRepository(
+            ISqlConnectionFactory sqlConnectionFactory)
         {
-            _sqlSession = sqlSession;
+            _sqlConnectionFactory = sqlConnectionFactory;
         }
 
-        public async Task<long> AddIndividualAsync(
-            Individual individual,
+        // FİN kodu əsasında fiziki şəxsin məlumatlarını əldə edir.
+        public async Task<Individual?> GetIndividualByFinAsync(
+            string fin,
             CancellationToken cancellationToken = default)
         {
-            const string query = """
-                INSERT INTO dbo.TBL_INDIVIDUALS
-                (
-                    FIRST_NAME,
-                    LAST_NAME,
-                    PATRONYMIC,
-                    IDENTITY_DOCUMENT_SERIAL_NUMBER,
-                    ADDRESS,
-                    FIN
-                )
-                VALUES
-                (
-                    @FirstName,
-                    @LastName,
-                    @Patronymic,
-                    @IdentityDocumentSerialNumber,
-                    @Address,
-                    @Fin
-                );
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
 
-                SELECT CAST(SCOPE_IDENTITY() AS BIGINT);
-                """;
+            await using var command = new SqlCommand(
+                "dbo.USP_GET_INDIVIDUAL_BY_FIN",
+                connection);
 
-            await using var command =
-                _sqlSession.Connection.CreateCommand();
+            command.CommandType = CommandType.StoredProcedure;
 
-            command.Transaction = _sqlSession.Transaction;
-            command.CommandText = query;
+            command.Parameters.Add("@FIN", SqlDbType.NVarChar, -1)
+                .Value = fin;
 
-            command.Parameters.Add(
-                "@FirstName",
-                SqlDbType.NVarChar, -1).Value =
-                    individual.FirstName;
+            await connection.OpenAsync(cancellationToken);
 
-            command.Parameters.Add(
-                "@LastName",
-                SqlDbType.NVarChar, -1).Value =
-                    individual.LastName;
+            await using var reader =
+                await command.ExecuteReaderAsync(cancellationToken);
 
-            command.Parameters.Add(
-                "@Patronymic",
-                SqlDbType.NVarChar, -1).Value =
-                    (object?)individual.Patronymic ?? DBNull.Value;
+            if (!await reader.ReadAsync(cancellationToken))
+                return null;
 
-            command.Parameters.Add(
-                "@IdentityDocumentSerialNumber",
-                SqlDbType.NVarChar, -1).Value =
-                    (object?)individual.IdentityDocumentSerialNumber
-                    ?? DBNull.Value;
+            var identityCardTypeId = reader.GetInt64(
+                reader.GetOrdinal("IDENTITY_CARD_TYPE_ID"));
 
-            command.Parameters.Add(
-                "@Address",
-                SqlDbType.NVarChar, -1).Value =
-                    (object?)individual.Address ?? DBNull.Value;
+            var individual = new Individual
+            {
+                PersonId = reader.GetInt64(
+                    reader.GetOrdinal("PERSON_ID")),
 
-            command.Parameters.Add(
-                "@Fin",
-                SqlDbType.NVarChar, -1).Value =
-                    (object?)individual.Fin ?? DBNull.Value;
+                PersonTypeId = reader.GetInt64(
+                    reader.GetOrdinal("PERSON_TYPE_ID")),
 
-            var result = await command
-                .ExecuteScalarAsync(cancellationToken);
+                FirstName = reader["FIRST_NAME"] as string,
 
-            return result is long id
-                ? id
-                : throw new InvalidOperationException(
-                    "Fiziki şəxsin ID-si alınmadı.");
+                LastName = reader["LAST_NAME"] as string,
+
+                Patronymic = reader["PATRONYMIC"] as string,
+
+                BirthDate = reader["BIRTH_DATE"] as DateTime?,
+
+                Fin = reader["FIN"] as string,
+
+                IdentityCardTypeId = identityCardTypeId,
+
+                IdentityCardSeriesAndNumber =
+                    reader["IDENTITY_CARD_SERIES_AND_NUMBER"] as string,
+
+                Address = reader["ADDRESS"] as string,
+
+                IdentityCardType = new IdentityCardType
+                {
+                    IdentityCardTypeId = identityCardTypeId,
+
+                    Name = reader.GetString(
+                        reader.GetOrdinal("IDENTITY_CARD_TYPE_NAME"))
+                }
+            };
+
+            if (await reader.ReadAsync(cancellationToken))
+            {
+                throw new InvalidOperationException(
+                    "Eyni FİN koduna uyğun bir neçə fiziki şəxs tapıldı.");
+            }
+
+            return individual;
         }
     }
 }

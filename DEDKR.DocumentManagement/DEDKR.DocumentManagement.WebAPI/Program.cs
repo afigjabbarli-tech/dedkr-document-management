@@ -68,7 +68,6 @@ namespace DEDKR.DocumentManagement.WebAPI
             // Repositories
             builder.Services.AddRepositories();
 
-            // AutoMapper
             builder.Services.AddMappings();
 
             // Application Services

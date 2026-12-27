@@ -8,38 +8,63 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
     public class DocumentTypesController : ControllerBase
     {
         private readonly IDocumentTypeService _documentTypeService;
-        private readonly IDocumentTypeFieldService _documentTypeFieldService;
 
-        public DocumentTypesController(IDocumentTypeService documentTypeService,
-            IDocumentTypeFieldService documentTypeFieldService)
+        public DocumentTypesController(
+            IDocumentTypeService documentTypeService)
         {
             _documentTypeService = documentTypeService;
-            _documentTypeFieldService = documentTypeFieldService;
         }
 
-        [HttpGet("show-options")]
-        public async Task<IActionResult> ShowOptions([FromQuery] long? parentId = null,
-            [FromQuery] string? search = null, CancellationToken cancellationToken = default)
+        [HttpGet("main/show-options")]
+        public async Task<IActionResult> GetMainDocumentTypeOptions(
+            [FromQuery] string? search = null,
+            CancellationToken cancellationToken = default)
         {
-            var result = await _documentTypeService.GetDocumentTypeOptionsAsync(
-                parentId,
-                search,
-                cancellationToken);
+            var result = await _documentTypeService
+                .GetMainDocumentTypeOptionsAsync(search, cancellationToken);
 
             return Ok(result);
         }
 
-        [HttpGet("{documentTypeId:long}/special-fields")]
-        public async Task<IActionResult> ShowSpecialFields(
-    [FromRoute] long documentTypeId,
-    CancellationToken cancellationToken)
+        [HttpGet("{parent_document_type_id:long}/subtypes/show-options")]
+        public async Task<IActionResult> GetSubDocumentTypeOptions(
+            [FromRoute] long parent_document_type_id,
+            [FromQuery] string? search = null,
+            CancellationToken cancellationToken = default)
         {
-            var fields = await _documentTypeFieldService
-                .GetByDocumentTypeIdAsync(
-                    documentTypeId,
+            var result = await _documentTypeService
+                .GetSubDocumentTypeOptionsAsync(
+                    parent_document_type_id,
+                    search,
                     cancellationToken);
 
-            return Ok(fields);
+            return Ok(result);
+        }
+
+        [HttpGet("{document_type_id:long}/date-rule")]
+        public async Task<IActionResult> GetDocumentDateRule(
+            [FromRoute] long document_type_id,
+            CancellationToken cancellationToken = default)
+        {
+            var result = await _documentTypeService
+                .GetDocumentDateRuleAsync(
+                    document_type_id,
+                    cancellationToken);
+
+            return Ok(result);
+        }
+
+        [HttpGet("{document_type_id:long}/number-rule")]
+        public async Task<IActionResult> GetDocumentNumberRule(
+            [FromRoute] long document_type_id,
+            CancellationToken cancellationToken = default)
+        {
+            var result = await _documentTypeService
+                .GetDocumentNumberRuleAsync(
+                    document_type_id,
+                    cancellationToken);
+
+            return Ok(result);
         }
     }
 }

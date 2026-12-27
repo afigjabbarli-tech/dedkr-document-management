@@ -8,18 +8,24 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
     public class IssuingAuthoritiesController : ControllerBase
     {
         private readonly IIssuingAuthorityService _issuingAuthorityService;
-        public IssuingAuthoritiesController(IIssuingAuthorityService issuingAuthorityService)
+
+        public IssuingAuthoritiesController(
+            IIssuingAuthorityService issuingAuthorityService)
         {
             _issuingAuthorityService = issuingAuthorityService;
         }
 
-        [HttpGet("show-options")]
-        public async Task<IActionResult> ShowOptions(
-            [FromQuery] string? search = null,
+        [HttpGet("{document_type_id:long}/show-options")]
+        public async Task<IActionResult> GetIssuingAuthorityOptions(
+            [FromRoute]
+            long document_type_id,
+            [FromQuery]
+            string? search = null,
             CancellationToken cancellationToken = default)
         {
-            var result =
-                await _issuingAuthorityService.GetIssuingAuthorityOptionsAsync(
+            var result = await _issuingAuthorityService
+                .GetIssuingAuthorityOptionsAsync(
+                    document_type_id,
                     search,
                     cancellationToken);
 

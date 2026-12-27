@@ -10,36 +10,35 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
         {
 
             services.AddScoped<
-                IIssuingAuthorityCategoryService,
-                IssuingAuthorityCategoryService>();
-
-            services.AddScoped<
                 IIssuingAuthorityService,
                 IssuingAuthorityService>();
 
-            services.AddScoped<
-                IStorageLocationService,
-                StorageLocationService>();
-
-            services.AddScoped<
-                IPropertyTypeService,
-                PropertyTypeService>();
+            //services.AddScoped<
+            //    IPropertyTypeService,
+            //    PropertyTypeService>();
 
             services.AddScoped<
                 IDocumentTypeService,
                 DocumentTypeService>();
 
-            services.AddScoped<
-                ITerritorialUnitService,
-                TerritorialUnitService>();
+            //services.AddScoped<
+            //    IDocumentService,
+            //    DocumentService>();
 
             services.AddScoped<
-                IDocumentService,
-                DocumentService>();
+                IPersonTypeService,
+                PersonTypeService>();
 
             services.AddScoped<
-    IDocumentTypeFieldService,
-    DocumentTypeFieldService>();
+                IDocumentTypeFieldService,
+                DocumentTypeFieldService>();
+
+            services.AddScoped<IIdentityCardTypeService,
+                IdentityCardTypeService>();
+
+            services.AddScoped<IIndividualService, IndividualService>();
+
+            services.AddScoped<ILegalEntityService, LegalEntityService>();
 
             return services;
         }

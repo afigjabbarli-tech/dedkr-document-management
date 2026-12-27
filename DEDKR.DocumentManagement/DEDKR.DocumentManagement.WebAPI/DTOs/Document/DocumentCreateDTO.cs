@@ -2,27 +2,27 @@
 {
     public class DocumentCreateDTO
     {
-        // Sənədin rekvizitləri
+
+        // Sənədin skan edilmiş nüsxələri.
+        public List<IFormFile> document_scanned_copies { get; set; } = [];
+
+        // Sənəd növünün unikal identifikatoru.
         public long document_type_id { get; set; }
-        public string document_name { get; set; } = null!;
-        public string? issuing_authority_name { get; set; }
-        public DateTime document_date { get; set; }
-        public string document_number { get; set; } = null!;
-        public string? signatory_name { get; set; }
+
+        // Sənədi verən müəssisənin unikal identifikatoru.
+        public long issuing_authority_id { get; set; }
+
+        // Sənədin verilmə tarixi.
+        public DateTime? document_date { get; set; }
+
+        // Sənədin nömrəsi.
+        public string? document_number { get; set; }
 
         // Şəxs barədə məlumatlar
-        public List<DocumentPersonCreateDTO> persons { get; set; } = [];
+        public List<PersonDetailCreateDTO> person_details { get; set; } = [];
 
         // Əmlak haqqında məlumat
-        public PropertyDetailCreateDTO? property_detail { get; set; }
+        public PropertyDetailCreateDTO property_detail { get; set; }
 
-        // Xüsusi məlumatlar
-        public List<DocumentSpecialFieldCreateDTO> special_fields
-        {
-            get;
-            set;
-        } = [];
-
-        public IFormFile scanned_document { get; set; } = null!;
     }
 }

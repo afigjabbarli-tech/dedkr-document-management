@@ -4,34 +4,27 @@ using DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts;
 
 namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
 {
-    public class IssuingAuthorityService
-        : IIssuingAuthorityService
+    public class IssuingAuthorityService : IIssuingAuthorityService
     {
-        private readonly IIssuingAuthorityRepository
-            _issuingAuthorityRepository;
+        private readonly IIssuingAuthorityRepository _issuingAuthorityRepository;
 
         public IssuingAuthorityService(
             IIssuingAuthorityRepository issuingAuthorityRepository)
         {
-            _issuingAuthorityRepository =
-                issuingAuthorityRepository;
+            _issuingAuthorityRepository = issuingAuthorityRepository;
         }
 
+        // Seçilmiş sənəd növünə uyğun sənədi verən qurumları qaytarır.
         public async Task<List<IssuingAuthorityOptionDTO>> GetIssuingAuthorityOptionsAsync(
-            string? search = null,
+            long documentTypeId,
+            string? search,
             CancellationToken cancellationToken = default)
         {
-            var issuingAuthorities =
-                await _issuingAuthorityRepository.GetOptionsAsync(
+            return await _issuingAuthorityRepository
+                .GetIssuingAuthorityOptionsAsync(
+                    documentTypeId,
                     search,
                     cancellationToken);
-
-            return issuingAuthorities.Select(x => new IssuingAuthorityOptionDTO
-            {
-                Id = x.Id,
-                CategoryId = x.CategoryId,
-                Name = x.Name
-            }).ToList();
         }
     }
 }

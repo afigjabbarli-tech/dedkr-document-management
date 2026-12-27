@@ -20,9 +20,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
                 IStorageLocationRepository,
                 StorageLocationRepository>();
 
-            services.AddScoped<
-                IPropertyTypeRepository,
-                PropertyTypeRepository>();
+            //services.AddScoped<
+            //    IPropertyTypeRepository,
+            //    PropertyTypeRepository>();
 
             services.AddScoped<
                 IDocumentTypeRepository,
@@ -65,8 +65,15 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
                 PropertyTechnicalDetailRepository>();
 
             services.AddScoped<
-    IDocumentTypeFieldRepository,
-    DocumentTypeFieldRepository>();
+                IDocumentTypeFieldRepository,
+                DocumentTypeFieldRepository>();
+
+            services.AddScoped<IIdentityCardTypeRepository,
+                IdentityCardTypeRepository>();
+
+            services.AddScoped<IIndividualRepository, IndividualRepository>();
+
+            services.AddScoped<ILegalEntityRepository, LegalEntityRepository>();
 
             return services;
         }

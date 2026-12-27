@@ -2,8 +2,13 @@
 {
     public class LegalEntityCreateDTO
     {
-        public string? full_name { get; set; }
+        // Hüquqi şəxsin adı.
+        public string? name { get; set; }
+
+        // Hüquqi şəxsin vergi ödəyicisinin eyniləşdirmə nömrəsi (VÖEN).
         public string? tin { get; set; }
+
+        // Hüquqi şəxsin ünvanı.
         public string? address { get; set; }
     }
 }

@@ -4,8 +4,8 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
 {
     public interface ILegalEntityRepository
     {
-        Task<long> AddLegalEntityAsync(
-            LegalEntity legalEntity,
+        Task<LegalEntity?> GetLegalEntityByTinAsync(
+            string tin,
             CancellationToken cancellationToken = default);
     }
 }

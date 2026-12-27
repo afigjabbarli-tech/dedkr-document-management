@@ -4,8 +4,8 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
 {
     public interface IIndividualRepository
     {
-        Task<long> AddIndividualAsync(
-            Individual individual,
+        Task<Individual?> GetIndividualByFinAsync(
+            string fin,
             CancellationToken cancellationToken = default);
     }
 }
