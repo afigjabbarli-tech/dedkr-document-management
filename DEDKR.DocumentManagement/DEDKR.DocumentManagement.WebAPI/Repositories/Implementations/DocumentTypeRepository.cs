@@ -175,5 +175,54 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
                     : reader.GetInt32(exactLengthOrdinal)
             };
         }
+
+        // Seçilmiş sənəd növünə uyğun əmlak növlərini əldə edir.
+        public async Task<List<PropertyType>> GetPropertyTypeOptionsAsync(
+            long documentTypeId,
+            string? search,
+            CancellationToken cancellationToken = default)
+        {
+            var result = new List<PropertyType>();
+
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
+
+            await using var command = new SqlCommand(
+                "dbo.USP_GET_PROPERTY_TYPE_OPTIONS_BY_DOCUMENT_TYPE",
+                connection);
+
+            command.CommandType = CommandType.StoredProcedure;
+
+            command.Parameters.Add("@DOCUMENT_TYPE_ID", SqlDbType.BigInt)
+                .Value = documentTypeId;
+
+            command.Parameters.Add("@SEARCH", SqlDbType.NVarChar, -1)
+                .Value = (object?)search ?? DBNull.Value;
+
+            await connection.OpenAsync(cancellationToken);
+
+            await using var reader =
+                await command.ExecuteReaderAsync(cancellationToken);
+
+            var idOrdinal = reader.GetOrdinal("ID");
+            var nameOrdinal = reader.GetOrdinal("NAME");
+            var descriptionOrdinal = reader.GetOrdinal("DESC");
+
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                result.Add(new PropertyType
+                {
+                    Id = reader.GetInt64(idOrdinal),
+
+                    Name = reader.GetString(nameOrdinal),
+
+                    Description = reader.IsDBNull(descriptionOrdinal)
+                        ? null
+                        : reader.GetString(descriptionOrdinal)
+                });
+            }
+
+            return result;
+        }
     }
 }

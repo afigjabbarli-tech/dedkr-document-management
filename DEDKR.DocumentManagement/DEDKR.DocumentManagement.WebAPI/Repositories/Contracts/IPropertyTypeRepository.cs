@@ -4,17 +4,13 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
 {
     public interface IPropertyTypeRepository
     {
-        Task<List<PropertyType>> GetOptionsAsync(
-            string? search = null,
+        Task<List<PropertyType>> GetPropertyTypeOptionsAsync(
+            string? search,
             CancellationToken cancellationToken = default);
 
-        Task<PropertyType?> GetByIdAsync(
+        // Seçilmiş əmlak növünə uyğun texniki xana qaydalarını qaytarır.
+        Task<List<PropertyTypeFieldRule>> GetPropertyTypeFieldRulesAsync(
             long propertyTypeId,
-            CancellationToken cancellationToken = default);
-
-        Task<bool> IsAllowedForDocumentTypeAsync(
-            long propertyTypeId,
-            long documentTypeId,
             CancellationToken cancellationToken = default);
     }
 }

@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using DEDKR.DocumentManagement.WebAPI.DTOs.DocumentType;
+using DEDKR.DocumentManagement.WebAPI.DTOs.PropertyType;
 using DEDKR.DocumentManagement.WebAPI.Exceptions.Application;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
 using DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts;
@@ -76,6 +77,21 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
             }
 
             return _mapper.Map<DocumentNumberRuleDTO>(documentNumberRule);
+        }
+
+        // Seçilmiş sənəd növünə uyğun əmlak növlərini qaytarır.
+        public async Task<List<PropertyTypeOptionDTO>> GetPropertyTypeOptionsAsync(
+            long documentTypeId,
+            string? search,
+            CancellationToken cancellationToken = default)
+        {
+            var propertyTypes = await _documentTypeRepository
+                .GetPropertyTypeOptionsAsync(
+                    documentTypeId,
+                    search,
+                    cancellationToken);
+
+            return _mapper.Map<List<PropertyTypeOptionDTO>>(propertyTypes);
         }
     }
 }

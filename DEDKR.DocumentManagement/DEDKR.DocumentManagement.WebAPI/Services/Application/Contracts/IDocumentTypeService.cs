@@ -1,4 +1,5 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.DTOs.DocumentType;
+using DEDKR.DocumentManagement.WebAPI.DTOs.PropertyType;
 
 namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts
 {
@@ -19,6 +20,12 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts
 
         Task<DocumentNumberRuleDTO> GetDocumentNumberRuleAsync(
             long documentTypeId,
+            CancellationToken cancellationToken = default);
+
+        // Seçilmiş sənəd növünə uyğun əmlak növlərini seçim siyahısı kimi qaytarır.
+        Task<List<PropertyTypeOptionDTO>> GetPropertyTypeOptionsAsync(
+            long documentTypeId,
+            string? search,
             CancellationToken cancellationToken = default);
     }
 }

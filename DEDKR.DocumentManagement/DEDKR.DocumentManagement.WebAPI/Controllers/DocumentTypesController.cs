@@ -66,5 +66,21 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
 
             return Ok(result);
         }
+
+        // Seçilmiş sənəd növünə uyğun əmlak növlərini qaytarır.
+        [HttpGet("{document_type_id:long}/property-types/show-options")]
+        public async Task<IActionResult> GetPropertyTypeOptions(
+            [FromRoute] long document_type_id,
+            [FromQuery] string? search = null,
+            CancellationToken cancellationToken = default)
+        {
+            var result = await _documentTypeService
+                .GetPropertyTypeOptionsAsync(
+                    document_type_id,
+                    search,
+                    cancellationToken);
+
+            return Ok(result);
+        }
     }
 }

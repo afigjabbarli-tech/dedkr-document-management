@@ -2,7 +2,8 @@
 {
     public class PropertyTypeOptionDTO
     {
-        public long Id { get; set; }
-        public string? Name { get; set; }
+        public long value { get; set; }
+
+        public string label { get; set; } = null!;
     }
 }

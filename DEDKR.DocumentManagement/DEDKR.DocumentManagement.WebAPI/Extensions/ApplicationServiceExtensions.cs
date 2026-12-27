@@ -40,6 +40,8 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
 
             services.AddScoped<ILegalEntityService, LegalEntityService>();
 
+            services.AddScoped<IPropertyTypeService, PropertyTypeService>();
+
             return services;
         }
     }

@@ -75,6 +75,8 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
 
             services.AddScoped<ILegalEntityRepository, LegalEntityRepository>();
 
+            services.AddScoped<IPropertyTypeRepository, PropertyTypeRepository>();
+
             return services;
         }
     }

@@ -22,5 +22,11 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
         Task<DocumentNumberRule?> GetDocumentNumberRuleAsync(
             long documentTypeId,
             CancellationToken cancellationToken = default);
+
+        // Seçilmiş sənəd növünə uyğun əmlak növlərini qaytarır.
+        Task<List<PropertyType>> GetPropertyTypeOptionsAsync(
+            long documentTypeId,
+            string? search,
+            CancellationToken cancellationToken = default);
     }
 }

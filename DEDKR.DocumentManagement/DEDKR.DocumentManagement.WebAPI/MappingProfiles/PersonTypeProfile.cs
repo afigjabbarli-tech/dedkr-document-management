@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using DEDKR.DocumentManagement.WebAPI.DTOs.PersonType;
+using DEDKR.DocumentManagement.WebAPI.DTOs.PropertyType;
 using DEDKR.DocumentManagement.WebAPI.Entities;
 
 namespace DEDKR.DocumentManagement.WebAPI.MappingProfiles
@@ -8,10 +9,10 @@ namespace DEDKR.DocumentManagement.WebAPI.MappingProfiles
     {
         public PersonTypeProfile()
         {
-            CreateMap<PersonType, PersonTypeOptionDTO>()
+            CreateMap<PropertyType, PropertyTypeOptionDTO>()
                 .ForMember(
                     dest => dest.value,
-                    opt => opt.MapFrom(src => src.PersonTypeId))
+                    opt => opt.MapFrom(src => src.Id))
                 .ForMember(
                     dest => dest.label,
                     opt => opt.MapFrom(src => src.Name));
