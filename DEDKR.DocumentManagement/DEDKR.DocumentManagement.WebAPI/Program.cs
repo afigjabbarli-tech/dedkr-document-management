@@ -8,10 +8,29 @@ namespace DEDKR.DocumentManagement.WebAPI
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            // Configuration files
+            builder.Configuration.AddJsonFile(
+                "Configurations/File/file_categories.json",
+                optional: false,
+                reloadOnChange: true);
+
+            // File category options
+            builder.Services
+                .AddOptions<FileCategoryOptions>()
+                .Bind(builder.Configuration)
+                .Validate(
+                    options => options.FileCategories.Count > 0,
+                    "File categories configuration is empty.")
+                .ValidateOnStart();
+
+            // File storage options
+            builder.Services.Configure<FileStorageOptions>(
+                builder.Configuration.GetSection(
+                    FileStorageOptions.SectionName));
 
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
+            // Swagger/OpenAPI
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
@@ -29,7 +48,7 @@ namespace DEDKR.DocumentManagement.WebAPI
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+            // Configure the HTTP request pipeline
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();

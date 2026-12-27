@@ -2,7 +2,7 @@
 using DEDKR.DocumentManagement.WebAPI.DTOs.Document;
 using DEDKR.DocumentManagement.WebAPI.Entities;
 
-namespace DEDKR.DocumentManagement.WebAPI.Mappings.Profiles
+namespace DEDKR.DocumentManagement.WebAPI.MappingProfiles
 {
     public class IndividualProfile : Profile
     {
