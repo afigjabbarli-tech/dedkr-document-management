@@ -9,23 +9,29 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
     public class DocumentTypesController : ControllerBase
     {
         private readonly IDocumentTypeService _documentTypeService;
+<<<<<<< HEAD
         private readonly IDocumentTypeFieldService _documentTypeFieldService;
 
         public DocumentTypesController(
             IDocumentTypeService documentTypeService, IDocumentTypeFieldService documentTypeFieldService)
+=======
+        public DocumentTypesController(IDocumentTypeService documentTypeService)
+>>>>>>> 1531ccf084a113926a4f340bdc5e2edfe87a64aa
         {
             _documentTypeService = documentTypeService;
             _documentTypeFieldService = documentTypeFieldService;
         }
 
         [HttpGet("show-options")]
-        public async Task<IActionResult> ShowOptions(
-            CancellationToken cancellationToken)
+        public async Task<IActionResult> ShowOptions([FromQuery] long? parentId = null,
+            [FromQuery] string? search = null, CancellationToken cancellationToken = default)
         {
-            var options = await _documentTypeService
-                .GetDocumentTypeOptionsAsync(cancellationToken);
+            var result = await _documentTypeService.GetDocumentTypeOptionsAsync(
+                parentId,
+                search,
+                cancellationToken);
 
-            return Ok(options);
+            return Ok(result);
         }
 
         [HttpGet("{documentTypeId:long}/special-fields")]

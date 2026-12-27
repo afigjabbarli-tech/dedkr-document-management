@@ -14,12 +14,16 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
         }
 
         [HttpGet("show-options")]
-        public async Task<IActionResult> ShowOptions(CancellationToken cancellationToken)
+        public async Task<IActionResult> ShowOptions(
+            [FromQuery] string? search = null,
+            CancellationToken cancellationToken = default)
         {
-            var options = await _propertyTypeService
-                .GetPropertyTypeOptionsAsync(cancellationToken);
+            var result =
+                await _propertyTypeService.GetPropertyTypeOptionsAsync(
+                    search,
+                    cancellationToken);
 
-            return Ok(options);
+            return Ok(result);
         }
     }
 }

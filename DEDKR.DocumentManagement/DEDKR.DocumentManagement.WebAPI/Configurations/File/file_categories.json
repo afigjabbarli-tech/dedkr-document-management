@@ -1,0 +1,1446 @@
+{
+  "FileCategories": {
+    "Image": [
+      {
+        "Name": "JPEG",
+        "Extensions": [
+          ".jpeg",
+          ".jpg",
+          ".jpe",
+          ".jfif",
+          ".pjpeg",
+          ".pjp",
+          ".jif",
+          ".jfi"
+        ],
+        "ContentTypes": [
+          "image/jpeg",
+          "image/pjpeg",
+          "image/jpg"
+        ]
+      },
+      {
+        "Name": "PNG",
+        "Extensions": [
+          ".png"
+        ],
+        "ContentTypes": [
+          "image/png",
+          "image/x-png"
+        ]
+      },
+      {
+        "Name": "APNG",
+        "Extensions": [
+          ".apng"
+        ],
+        "ContentTypes": [
+          "image/apng",
+          "image/vnd.mozilla.apng"
+        ]
+      },
+      {
+        "Name": "GIF",
+        "Extensions": [
+          ".gif"
+        ],
+        "ContentTypes": [
+          "image/gif"
+        ]
+      },
+      {
+        "Name": "BMP",
+        "Extensions": [
+          ".bmp",
+          ".dib"
+        ],
+        "ContentTypes": [
+          "image/bmp",
+          "image/x-ms-bmp",
+          "image/x-bmp"
+        ]
+      },
+      {
+        "Name": "TIFF",
+        "Extensions": [
+          ".tif",
+          ".tiff"
+        ],
+        "ContentTypes": [
+          "image/tiff",
+          "image/x-tiff"
+        ]
+      },
+      {
+        "Name": "WEBP",
+        "Extensions": [
+          ".webp"
+        ],
+        "ContentTypes": [
+          "image/webp"
+        ]
+      },
+      {
+        "Name": "AVIF",
+        "Extensions": [
+          ".avif"
+        ],
+        "ContentTypes": [
+          "image/avif",
+          "image/avif-sequence"
+        ]
+      },
+      {
+        "Name": "HEIC",
+        "Extensions": [
+          ".heic"
+        ],
+        "ContentTypes": [
+          "image/heic",
+          "image/heif"
+        ]
+      },
+      {
+        "Name": "HEIF",
+        "Extensions": [
+          ".heif"
+        ],
+        "ContentTypes": [
+          "image/heif"
+        ]
+      },
+      {
+        "Name": "HEICS",
+        "Extensions": [
+          ".heics"
+        ],
+        "ContentTypes": [
+          "image/heic-sequence"
+        ]
+      },
+      {
+        "Name": "HEIFS",
+        "Extensions": [
+          ".heifs"
+        ],
+        "ContentTypes": [
+          "image/heif-sequence"
+        ]
+      },
+      {
+        "Name": "SVG",
+        "Extensions": [
+          ".svg"
+        ],
+        "ContentTypes": [
+          "image/svg+xml"
+        ]
+      },
+      {
+        "Name": "SVGZ",
+        "Extensions": [
+          ".svgz"
+        ],
+        "ContentTypes": [
+          "image/svg+xml"
+        ]
+      },
+      {
+        "Name": "ICO",
+        "Extensions": [
+          ".ico"
+        ],
+        "ContentTypes": [
+          "image/vnd.microsoft.icon",
+          "image/x-icon",
+          "application/ico",
+          "image/ico",
+          "image/icon",
+          "image/x-ico",
+          "text/ico"
+        ]
+      },
+      {
+        "Name": "JXL",
+        "Extensions": [
+          ".jxl"
+        ],
+        "ContentTypes": [
+          "image/jxl"
+        ]
+      },
+      {
+        "Name": "JP2",
+        "Extensions": [
+          ".jp2",
+          ".jpg2"
+        ],
+        "ContentTypes": [
+          "image/jp2",
+          "image/jpeg2000",
+          "image/jpeg2000-image",
+          "image/x-jpeg2000-image"
+        ]
+      },
+      {
+        "Name": "PSD",
+        "Extensions": [
+          ".psd"
+        ],
+        "ContentTypes": [
+          "image/vnd.adobe.photoshop",
+          "application/photoshop",
+          "application/x-photoshop",
+          "image/photoshop",
+          "image/psd",
+          "image/x-photoshop",
+          "image/x-psd"
+        ]
+      },
+      {
+        "Name": "DNG",
+        "Extensions": [
+          ".dng"
+        ],
+        "ContentTypes": [
+          "image/x-adobe-dng"
+        ]
+      },
+      {
+        "Name": "CR2",
+        "Extensions": [
+          ".cr2"
+        ],
+        "ContentTypes": [
+          "image/x-canon-cr2"
+        ]
+      },
+      {
+        "Name": "CR3",
+        "Extensions": [
+          ".cr3"
+        ],
+        "ContentTypes": [
+          "image/x-canon-cr3"
+        ]
+      },
+      {
+        "Name": "NEF",
+        "Extensions": [
+          ".nef"
+        ],
+        "ContentTypes": [
+          "image/x-nikon-nef"
+        ]
+      },
+      {
+        "Name": "ARW",
+        "Extensions": [
+          ".arw"
+        ],
+        "ContentTypes": [
+          "image/x-sony-arw"
+        ]
+      },
+      {
+        "Name": "AVIFS",
+        "Extensions": [
+          ".avifs"
+        ],
+        "ContentTypes": [
+          "image/avif-sequence",
+          "image/avif"
+        ]
+      },
+      {
+        "Name": "EPS",
+        "Extensions": [
+          ".eps",
+          ".epsf",
+          ".epsi"
+        ],
+        "ContentTypes": [
+          "application/postscript",
+          "image/x-eps"
+        ]
+      }
+    ],
+    "Document": [
+      {
+        "Name": "PDF",
+        "Extensions": [
+          ".pdf"
+        ],
+        "ContentTypes": [
+          "application/pdf",
+          "application/x-pdf",
+          "application/acrobat",
+          "application/nappdf"
+        ]
+      },
+      {
+        "Name": "DOC",
+        "Extensions": [
+          ".doc"
+        ],
+        "ContentTypes": [
+          "application/msword",
+          "application/vnd.ms-word",
+          "application/x-msword"
+        ]
+      },
+      {
+        "Name": "DOT",
+        "Extensions": [
+          ".dot"
+        ],
+        "ContentTypes": [
+          "application/msword",
+          "application/vnd.ms-word",
+          "application/x-msword"
+        ]
+      },
+      {
+        "Name": "DOCX",
+        "Extensions": [
+          ".docx"
+        ],
+        "ContentTypes": [
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        ]
+      },
+      {
+        "Name": "DOTX",
+        "Extensions": [
+          ".dotx"
+        ],
+        "ContentTypes": [
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.template"
+        ]
+      },
+      {
+        "Name": "DOCM",
+        "Extensions": [
+          ".docm"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-word.document.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "DOTM",
+        "Extensions": [
+          ".dotm"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-word.template.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "RTF",
+        "Extensions": [
+          ".rtf"
+        ],
+        "ContentTypes": [
+          "application/rtf",
+          "text/rtf"
+        ]
+      },
+      {
+        "Name": "ODT",
+        "Extensions": [
+          ".odt"
+        ],
+        "ContentTypes": [
+          "application/vnd.oasis.opendocument.text"
+        ]
+      },
+      {
+        "Name": "OTT",
+        "Extensions": [
+          ".ott"
+        ],
+        "ContentTypes": [
+          "application/vnd.oasis.opendocument.text-template"
+        ]
+      },
+      {
+        "Name": "PAGES",
+        "Extensions": [
+          ".pages"
+        ],
+        "ContentTypes": [
+          "application/vnd.apple.pages",
+          "application/x-iwork-pages-sffpages"
+        ]
+      },
+      {
+        "Name": "XPS",
+        "Extensions": [
+          ".xps"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-xpsdocument",
+          "application/xps"
+        ]
+      },
+      {
+        "Name": "OXPS",
+        "Extensions": [
+          ".oxps"
+        ],
+        "ContentTypes": [
+          "application/oxps"
+        ]
+      },
+      {
+        "Name": "DJVU",
+        "Extensions": [
+          ".djvu",
+          ".djv"
+        ],
+        "ContentTypes": [
+          "image/vnd.djvu",
+          "image/x-djvu",
+          "image/x.djvu"
+        ]
+      },
+      {
+        "Name": "Visio",
+        "Extensions": [
+          ".vsd",
+          ".vst",
+          ".vss"
+        ],
+        "ContentTypes": [
+          "application/vnd.visio"
+        ]
+      },
+      {
+        "Name": "VSDX",
+        "Extensions": [
+          ".vsdx"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-visio.drawing"
+        ]
+      },
+      {
+        "Name": "ODG",
+        "Extensions": [
+          ".odg"
+        ],
+        "ContentTypes": [
+          "application/vnd.oasis.opendocument.graphics"
+        ]
+      }
+    ],
+    "Spreadsheet": [
+      {
+        "Name": "XLS",
+        "Extensions": [
+          ".xls"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-excel",
+          "application/msexcel",
+          "application/x-msexcel"
+        ]
+      },
+      {
+        "Name": "XLT",
+        "Extensions": [
+          ".xlt"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-excel",
+          "application/msexcel",
+          "application/x-msexcel"
+        ]
+      },
+      {
+        "Name": "XLA",
+        "Extensions": [
+          ".xla"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-excel",
+          "application/msexcel",
+          "application/x-msexcel"
+        ]
+      },
+      {
+        "Name": "XLSX",
+        "Extensions": [
+          ".xlsx"
+        ],
+        "ContentTypes": [
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        ]
+      },
+      {
+        "Name": "XLTX",
+        "Extensions": [
+          ".xltx"
+        ],
+        "ContentTypes": [
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.template"
+        ]
+      },
+      {
+        "Name": "XLSM",
+        "Extensions": [
+          ".xlsm"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-excel.sheet.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "XLTM",
+        "Extensions": [
+          ".xltm"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-excel.template.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "XLSB",
+        "Extensions": [
+          ".xlsb"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-excel.sheet.binary.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "XLAM",
+        "Extensions": [
+          ".xlam"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-excel.addin.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "ODS",
+        "Extensions": [
+          ".ods"
+        ],
+        "ContentTypes": [
+          "application/vnd.oasis.opendocument.spreadsheet"
+        ]
+      },
+      {
+        "Name": "OTS",
+        "Extensions": [
+          ".ots"
+        ],
+        "ContentTypes": [
+          "application/vnd.oasis.opendocument.spreadsheet-template"
+        ]
+      },
+      {
+        "Name": "CSV",
+        "Extensions": [
+          ".csv"
+        ],
+        "ContentTypes": [
+          "text/csv",
+          "application/csv",
+          "application/vnd.ms-excel",
+          "text/x-csv",
+          "text/x-comma-separated-values"
+        ]
+      },
+      {
+        "Name": "TSV",
+        "Extensions": [
+          ".tsv"
+        ],
+        "ContentTypes": [
+          "text/tab-separated-values"
+        ]
+      },
+      {
+        "Name": "NUMBERS",
+        "Extensions": [
+          ".numbers"
+        ],
+        "ContentTypes": [
+          "application/vnd.apple.numbers",
+          "application/x-iwork-numbers-sffnumbers"
+        ]
+      }
+    ],
+    "Presentation": [
+      {
+        "Name": "PPT",
+        "Extensions": [
+          ".ppt"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-powerpoint",
+          "application/mspowerpoint",
+          "application/powerpoint",
+          "application/x-mspowerpoint"
+        ]
+      },
+      {
+        "Name": "POT",
+        "Extensions": [
+          ".pot"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-powerpoint",
+          "application/mspowerpoint",
+          "application/powerpoint",
+          "application/x-mspowerpoint"
+        ]
+      },
+      {
+        "Name": "PPS",
+        "Extensions": [
+          ".pps"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-powerpoint",
+          "application/mspowerpoint",
+          "application/powerpoint",
+          "application/x-mspowerpoint"
+        ]
+      },
+      {
+        "Name": "PPA",
+        "Extensions": [
+          ".ppa"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-powerpoint",
+          "application/mspowerpoint",
+          "application/powerpoint",
+          "application/x-mspowerpoint"
+        ]
+      },
+      {
+        "Name": "PPTX",
+        "Extensions": [
+          ".pptx"
+        ],
+        "ContentTypes": [
+          "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+        ]
+      },
+      {
+        "Name": "POTX",
+        "Extensions": [
+          ".potx"
+        ],
+        "ContentTypes": [
+          "application/vnd.openxmlformats-officedocument.presentationml.template"
+        ]
+      },
+      {
+        "Name": "PPSX",
+        "Extensions": [
+          ".ppsx"
+        ],
+        "ContentTypes": [
+          "application/vnd.openxmlformats-officedocument.presentationml.slideshow"
+        ]
+      },
+      {
+        "Name": "SLDX",
+        "Extensions": [
+          ".sldx"
+        ],
+        "ContentTypes": [
+          "application/vnd.openxmlformats-officedocument.presentationml.slide"
+        ]
+      },
+      {
+        "Name": "PPTM",
+        "Extensions": [
+          ".pptm"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-powerpoint.presentation.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "POTM",
+        "Extensions": [
+          ".potm"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-powerpoint.template.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "PPSM",
+        "Extensions": [
+          ".ppsm"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-powerpoint.slideshow.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "SLDM",
+        "Extensions": [
+          ".sldm"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-powerpoint.slide.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "PPAM",
+        "Extensions": [
+          ".ppam"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-powerpoint.addin.macroenabled.12"
+        ]
+      },
+      {
+        "Name": "ODP",
+        "Extensions": [
+          ".odp"
+        ],
+        "ContentTypes": [
+          "application/vnd.oasis.opendocument.presentation"
+        ]
+      },
+      {
+        "Name": "OTP",
+        "Extensions": [
+          ".otp"
+        ],
+        "ContentTypes": [
+          "application/vnd.oasis.opendocument.presentation-template"
+        ]
+      },
+      {
+        "Name": "KEYNOTE",
+        "Extensions": [
+          ".key"
+        ],
+        "ContentTypes": [
+          "application/vnd.apple.keynote",
+          "application/x-iwork-keynote-sffkey"
+        ]
+      }
+    ],
+    "Text": [
+      {
+        "Name": "TXT",
+        "Extensions": [
+          ".txt",
+          ".text"
+        ],
+        "ContentTypes": [
+          "text/plain"
+        ]
+      },
+      {
+        "Name": "LOG",
+        "Extensions": [
+          ".log"
+        ],
+        "ContentTypes": [
+          "text/plain"
+        ]
+      },
+      {
+        "Name": "MD",
+        "Extensions": [
+          ".md",
+          ".markdown"
+        ],
+        "ContentTypes": [
+          "text/markdown",
+          "text/x-markdown",
+          "text/plain"
+        ]
+      },
+      {
+        "Name": "SRT",
+        "Extensions": [
+          ".srt"
+        ],
+        "ContentTypes": [
+          "application/x-subrip",
+          "text/plain",
+          "application/x-srt"
+        ]
+      },
+      {
+        "Name": "VTT",
+        "Extensions": [
+          ".vtt"
+        ],
+        "ContentTypes": [
+          "text/vtt"
+        ]
+      }
+    ],
+    "Audio": [
+      {
+        "Name": "MP3",
+        "Extensions": [
+          ".mp3",
+          ".mpga"
+        ],
+        "ContentTypes": [
+          "audio/mpeg",
+          "audio/mp3",
+          "audio/x-mp3",
+          "audio/x-mpeg"
+        ]
+      },
+      {
+        "Name": "WAV",
+        "Extensions": [
+          ".wav",
+          ".wave"
+        ],
+        "ContentTypes": [
+          "audio/wav",
+          "audio/x-wav",
+          "audio/wave",
+          "audio/vnd.wave",
+          "audio/x-pn-wav"
+        ]
+      },
+      {
+        "Name": "AAC",
+        "Extensions": [
+          ".aac",
+          ".adts"
+        ],
+        "ContentTypes": [
+          "audio/aac",
+          "audio/x-aac"
+        ]
+      },
+      {
+        "Name": "M4A",
+        "Extensions": [
+          ".m4a"
+        ],
+        "ContentTypes": [
+          "audio/mp4",
+          "audio/x-m4a",
+          "audio/m4a"
+        ]
+      },
+      {
+        "Name": "FLAC",
+        "Extensions": [
+          ".flac"
+        ],
+        "ContentTypes": [
+          "audio/flac",
+          "audio/x-flac"
+        ]
+      },
+      {
+        "Name": "OGG",
+        "Extensions": [
+          ".ogg",
+          ".oga"
+        ],
+        "ContentTypes": [
+          "audio/ogg",
+          "application/ogg",
+          "audio/x-ogg"
+        ]
+      },
+      {
+        "Name": "OPUS",
+        "Extensions": [
+          ".opus"
+        ],
+        "ContentTypes": [
+          "audio/ogg",
+          "audio/opus",
+          "audio/x-ogg"
+        ]
+      },
+      {
+        "Name": "WEBA",
+        "Extensions": [
+          ".weba"
+        ],
+        "ContentTypes": [
+          "audio/webm"
+        ]
+      },
+      {
+        "Name": "WMA",
+        "Extensions": [
+          ".wma"
+        ],
+        "ContentTypes": [
+          "audio/x-ms-wma",
+          "audio/wma"
+        ]
+      },
+      {
+        "Name": "AIFF",
+        "Extensions": [
+          ".aif",
+          ".aiff"
+        ],
+        "ContentTypes": [
+          "audio/aiff",
+          "audio/x-aiff"
+        ]
+      },
+      {
+        "Name": "AMR",
+        "Extensions": [
+          ".amr"
+        ],
+        "ContentTypes": [
+          "audio/amr"
+        ]
+      },
+      {
+        "Name": "AWB",
+        "Extensions": [
+          ".awb"
+        ],
+        "ContentTypes": [
+          "audio/amr-wb"
+        ]
+      },
+      {
+        "Name": "MIDI",
+        "Extensions": [
+          ".mid",
+          ".midi",
+          ".kar"
+        ],
+        "ContentTypes": [
+          "audio/midi",
+          "audio/x-midi",
+          "application/x-midi"
+        ]
+      },
+      {
+        "Name": "MKA",
+        "Extensions": [
+          ".mka"
+        ],
+        "ContentTypes": [
+          "audio/matroska",
+          "audio/x-matroska"
+        ]
+      },
+      {
+        "Name": "AC3",
+        "Extensions": [
+          ".ac3"
+        ],
+        "ContentTypes": [
+          "audio/ac3"
+        ]
+      },
+      {
+        "Name": "EAC3",
+        "Extensions": [
+          ".eac3"
+        ],
+        "ContentTypes": [
+          "audio/eac3"
+        ]
+      },
+      {
+        "Name": "CAF",
+        "Extensions": [
+          ".caf"
+        ],
+        "ContentTypes": [
+          "audio/x-caf"
+        ]
+      },
+      {
+        "Name": "3GP-Audio",
+        "Extensions": [
+          ".3ga",
+          ".3gp",
+          ".3gpp"
+        ],
+        "ContentTypes": [
+          "audio/3gpp"
+        ]
+      },
+      {
+        "Name": "3G2-Audio",
+        "Extensions": [
+          ".3g2",
+          ".3gp2",
+          ".3gpp2"
+        ],
+        "ContentTypes": [
+          "audio/3gpp2"
+        ]
+      },
+      {
+        "Name": "WebM-Audio",
+        "Extensions": [
+          ".webm"
+        ],
+        "ContentTypes": [
+          "audio/webm"
+        ]
+      },
+      {
+        "Name": "MP4-Audio",
+        "Extensions": [
+          ".mp4"
+        ],
+        "ContentTypes": [
+          "audio/mp4"
+        ]
+      },
+      {
+        "Name": "M4B",
+        "Extensions": [
+          ".m4b"
+        ],
+        "ContentTypes": [
+          "audio/mp4",
+          "audio/x-m4b",
+          "audio/x-m4a"
+        ]
+      },
+      {
+        "Name": "M4R",
+        "Extensions": [
+          ".m4r"
+        ],
+        "ContentTypes": [
+          "audio/mp4",
+          "audio/x-m4r"
+        ]
+      },
+      {
+        "Name": "MP2",
+        "Extensions": [
+          ".mp2"
+        ],
+        "ContentTypes": [
+          "audio/mpeg",
+          "audio/mp2"
+        ]
+      },
+      {
+        "Name": "AIFC",
+        "Extensions": [
+          ".aifc",
+          ".aiffc"
+        ],
+        "ContentTypes": [
+          "audio/aiff",
+          "audio/x-aiff",
+          "audio/x-aifc",
+          "audio/x-aiffc"
+        ]
+      }
+    ],
+    "Video": [
+      {
+        "Name": "MP4",
+        "Extensions": [
+          ".mp4",
+          ".mp4v"
+        ],
+        "ContentTypes": [
+          "video/mp4"
+        ]
+      },
+      {
+        "Name": "M4V",
+        "Extensions": [
+          ".m4v"
+        ],
+        "ContentTypes": [
+          "video/mp4",
+          "video/x-m4v"
+        ]
+      },
+      {
+        "Name": "MOV",
+        "Extensions": [
+          ".mov",
+          ".qt",
+          ".moov"
+        ],
+        "ContentTypes": [
+          "video/quicktime"
+        ]
+      },
+      {
+        "Name": "AVI",
+        "Extensions": [
+          ".avi"
+        ],
+        "ContentTypes": [
+          "video/x-msvideo",
+          "video/avi",
+          "video/vnd.avi"
+        ]
+      },
+      {
+        "Name": "MKV",
+        "Extensions": [
+          ".mkv"
+        ],
+        "ContentTypes": [
+          "video/matroska",
+          "video/x-matroska"
+        ]
+      },
+      {
+        "Name": "WEBM",
+        "Extensions": [
+          ".webm"
+        ],
+        "ContentTypes": [
+          "video/webm"
+        ]
+      },
+      {
+        "Name": "MPEG",
+        "Extensions": [
+          ".mpeg",
+          ".mpg",
+          ".mpe",
+          ".m1v",
+          ".m2v"
+        ],
+        "ContentTypes": [
+          "video/mpeg"
+        ]
+      },
+      {
+        "Name": "OGV",
+        "Extensions": [
+          ".ogv"
+        ],
+        "ContentTypes": [
+          "video/ogg",
+          "video/x-ogg"
+        ]
+      },
+      {
+        "Name": "WMV",
+        "Extensions": [
+          ".wmv"
+        ],
+        "ContentTypes": [
+          "video/x-ms-wmv"
+        ]
+      },
+      {
+        "Name": "FLV",
+        "Extensions": [
+          ".flv"
+        ],
+        "ContentTypes": [
+          "video/x-flv"
+        ]
+      },
+      {
+        "Name": "3GP",
+        "Extensions": [
+          ".3gp",
+          ".3gpp"
+        ],
+        "ContentTypes": [
+          "video/3gpp"
+        ]
+      },
+      {
+        "Name": "3G2",
+        "Extensions": [
+          ".3g2",
+          ".3gpp2",
+          ".3gp2"
+        ],
+        "ContentTypes": [
+          "video/3gpp2"
+        ]
+      },
+      {
+        "Name": "MPEG-TS",
+        "Extensions": [
+          ".ts",
+          ".mts",
+          ".m2ts"
+        ],
+        "ContentTypes": [
+          "video/mp2t"
+        ]
+      },
+      {
+        "Name": "ASF",
+        "Extensions": [
+          ".asf"
+        ],
+        "ContentTypes": [
+          "video/x-ms-asf",
+          "application/vnd.ms-asf"
+        ]
+      },
+      {
+        "Name": "F4V",
+        "Extensions": [
+          ".f4v"
+        ],
+        "ContentTypes": [
+          "video/x-f4v",
+          "video/mp4"
+        ]
+      },
+      {
+        "Name": "Ogg-Video",
+        "Extensions": [
+          ".ogg"
+        ],
+        "ContentTypes": [
+          "video/ogg",
+          "video/x-ogg"
+        ]
+      }
+    ],
+    "Archive": [
+      {
+        "Name": "ZIP",
+        "Extensions": [
+          ".zip"
+        ],
+        "ContentTypes": [
+          "application/zip",
+          "application/x-zip-compressed",
+          "application/x-zip"
+        ]
+      },
+      {
+        "Name": "RAR",
+        "Extensions": [
+          ".rar"
+        ],
+        "ContentTypes": [
+          "application/vnd.rar",
+          "application/x-rar-compressed",
+          "application/x-rar"
+        ]
+      },
+      {
+        "Name": "7Z",
+        "Extensions": [
+          ".7z"
+        ],
+        "ContentTypes": [
+          "application/x-7z-compressed"
+        ]
+      },
+      {
+        "Name": "TAR",
+        "Extensions": [
+          ".tar"
+        ],
+        "ContentTypes": [
+          "application/x-tar",
+          "application/x-gtar"
+        ]
+      },
+      {
+        "Name": "GZIP",
+        "Extensions": [
+          ".gz",
+          ".gzip"
+        ],
+        "ContentTypes": [
+          "application/gzip",
+          "application/x-gzip"
+        ]
+      },
+      {
+        "Name": "BZIP2",
+        "Extensions": [
+          ".bz2"
+        ],
+        "ContentTypes": [
+          "application/x-bzip2",
+          "application/bzip2"
+        ]
+      },
+      {
+        "Name": "XZ",
+        "Extensions": [
+          ".xz"
+        ],
+        "ContentTypes": [
+          "application/x-xz"
+        ]
+      },
+      {
+        "Name": "ZST",
+        "Extensions": [
+          ".zst"
+        ],
+        "ContentTypes": [
+          "application/zstd",
+          "application/x-zstd"
+        ]
+      },
+      {
+        "Name": "BZ",
+        "Extensions": [
+          ".bz"
+        ],
+        "ContentTypes": [
+          "application/x-bzip"
+        ]
+      },
+      {
+        "Name": "CAB",
+        "Extensions": [
+          ".cab"
+        ],
+        "ContentTypes": [
+          "application/vnd.ms-cab-compressed"
+        ]
+      },
+      {
+        "Name": "ISO",
+        "Extensions": [
+          ".iso"
+        ],
+        "ContentTypes": [
+          "application/x-iso9660-image"
+        ]
+      },
+      {
+        "Name": "TAR.GZ",
+        "Extensions": [
+          ".tar.gz",
+          ".tgz"
+        ],
+        "ContentTypes": [
+          "application/gzip",
+          "application/x-gzip",
+          "application/x-compressed-tar"
+        ]
+      },
+      {
+        "Name": "TAR.BZ2",
+        "Extensions": [
+          ".tar.bz2",
+          ".tbz2",
+          ".tbz",
+          ".tb2"
+        ],
+        "ContentTypes": [
+          "application/x-bzip2",
+          "application/bzip2",
+          "application/x-bzip2-compressed-tar"
+        ]
+      },
+      {
+        "Name": "TAR.XZ",
+        "Extensions": [
+          ".tar.xz",
+          ".txz"
+        ],
+        "ContentTypes": [
+          "application/x-xz",
+          "application/x-xz-compressed-tar"
+        ]
+      },
+      {
+        "Name": "TAR.ZST",
+        "Extensions": [
+          ".tar.zst",
+          ".tzst"
+        ],
+        "ContentTypes": [
+          "application/zstd",
+          "application/x-zstd",
+          "application/x-zstd-compressed-tar"
+        ]
+      }
+    ],
+    "Data": [
+      {
+        "Name": "JSON",
+        "Extensions": [
+          ".json"
+        ],
+        "ContentTypes": [
+          "application/json",
+          "text/json"
+        ]
+      },
+      {
+        "Name": "JSONLD",
+        "Extensions": [
+          ".jsonld"
+        ],
+        "ContentTypes": [
+          "application/ld+json"
+        ]
+      },
+      {
+        "Name": "XML",
+        "Extensions": [
+          ".xml"
+        ],
+        "ContentTypes": [
+          "application/xml",
+          "text/xml"
+        ]
+      },
+      {
+        "Name": "YAML",
+        "Extensions": [
+          ".yaml",
+          ".yml"
+        ],
+        "ContentTypes": [
+          "application/yaml",
+          "application/x-yaml",
+          "text/yaml",
+          "text/x-yaml"
+        ]
+      },
+      {
+        "Name": "SQL",
+        "Extensions": [
+          ".sql"
+        ],
+        "ContentTypes": [
+          "application/sql",
+          "text/x-sql"
+        ]
+      },
+      {
+        "Name": "NDJSON",
+        "Extensions": [
+          ".ndjson",
+          ".jsonl"
+        ],
+        "ContentTypes": [
+          "application/x-ndjson",
+          "application/jsonl"
+        ]
+      }
+    ]
+  }
+}

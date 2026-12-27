@@ -5,6 +5,8 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts
     public interface IDocumentTypeService
     {
         Task<List<DocumentTypeOptionDTO>> GetDocumentTypeOptionsAsync(
-            CancellationToken cancellationToken);
+            long? parentId = null,
+            string? search = null,
+            CancellationToken cancellationToken = default);
     }
 }

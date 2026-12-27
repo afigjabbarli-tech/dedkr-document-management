@@ -15,12 +15,15 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
 
         [HttpGet("show-options")]
         public async Task<IActionResult> ShowOptions(
+            [FromQuery] string? search = null,
             CancellationToken cancellationToken = default)
         {
-            var options = await _issuingAuthorityService
-                .GetIssuingAuthorityOptionsAsync(cancellationToken);
+            var result =
+                await _issuingAuthorityService.GetIssuingAuthorityOptionsAsync(
+                    search,
+                    cancellationToken);
 
-            return Ok(options);
+            return Ok(result);
         }
     }
 }

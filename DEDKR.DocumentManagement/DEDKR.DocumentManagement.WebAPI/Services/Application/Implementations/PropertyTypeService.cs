@@ -12,19 +12,19 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
             _propertyTypeRepository = propertyTypeRepository;
         }
         public async Task<List<PropertyTypeOptionDTO>> GetPropertyTypeOptionsAsync(
-            CancellationToken cancellationToken)
+            string? search = null,
+            CancellationToken cancellationToken = default)
         {
-            var propertyTypes = await _propertyTypeRepository
-                .GetPropertyTypeOptionsAsync(cancellationToken);
+            var propertyTypes =
+                await _propertyTypeRepository.GetOptionsAsync(
+                    search,
+                    cancellationToken);
 
-            var options = propertyTypes
-                .Select(pt => new PropertyTypeOptionDTO
-                {
-                    Id = pt.Id,
-                    Name = pt.Name,
-                }).ToList();
-
-            return options;
+            return propertyTypes.Select(x => new PropertyTypeOptionDTO
+            {
+                Id = x.Id,
+                Name = x.Name
+            }).ToList();
         }
     }
 }

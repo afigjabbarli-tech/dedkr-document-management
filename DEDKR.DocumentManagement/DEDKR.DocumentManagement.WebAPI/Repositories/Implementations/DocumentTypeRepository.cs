@@ -145,5 +145,87 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
                     : reader.GetString(2)
             };
         }
+
+        public async Task<List<DocumentType>> GetOptionsAsync(
+            long? parentId = null,
+            string? search = null,
+            CancellationToken cancellationToken = default)
+                {
+                    const string query = """
+                SELECT
+                    DOCUMENT_TYPE_ID,
+                    PARENT_DOCUMENT_TYPE_ID,
+                    NAME
+                FROM dbo.DIC_DOCUMENT_TYPES
+                WHERE
+                (
+                    (@ParentId IS NULL AND PARENT_DOCUMENT_TYPE_ID IS NULL)
+                    OR
+                    (PARENT_DOCUMENT_TYPE_ID = @ParentId)
+                )
+                AND
+                (
+                    @Search IS NULL
+                    OR NAME LIKE N'%' + @Search + N'%' ESCAPE N'~'
+                )
+                ORDER BY DOCUMENT_TYPE_ID;
+                """;
+
+            var documentTypes = new List<DocumentType>();
+
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
+
+            await connection.OpenAsync(cancellationToken);
+
+            await using var command = connection.CreateCommand();
+
+            command.CommandText = query;
+
+            search = string.IsNullOrWhiteSpace(search)
+                ? null
+                : search.Trim();
+
+            if (search is not null)
+            {
+                search = search
+                    .Replace("~", "~~")
+                    .Replace("%", "~%")
+                    .Replace("_", "~_")
+                    .Replace("[", "~[");
+            }
+
+            command.Parameters.Add(
+                "@ParentId",
+                SqlDbType.BigInt).Value =
+                    (object?)parentId ?? DBNull.Value;
+
+            command.Parameters.Add(
+                "@Search",
+                SqlDbType.NVarChar,
+                500).Value =
+                    (object?)search ?? DBNull.Value;
+
+            await using var reader =
+                await command.ExecuteReaderAsync(cancellationToken);
+
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                documentTypes.Add(new DocumentType
+                {
+                    Id = reader.GetInt64(0),
+
+                    ParentId = reader.IsDBNull(1)
+                        ? null
+                        : reader.GetInt64(1),
+
+                    Name = reader.IsDBNull(2)
+                        ? null
+                        : reader.GetString(2)
+                });
+            }
+
+            return documentTypes;
+        }
     }
 }
