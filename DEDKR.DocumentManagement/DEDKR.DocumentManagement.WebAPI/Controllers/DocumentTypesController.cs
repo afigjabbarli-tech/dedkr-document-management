@@ -1,5 +1,4 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts;
-using DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DEDKR.DocumentManagement.WebAPI.Controllers
@@ -9,14 +8,10 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
     public class DocumentTypesController : ControllerBase
     {
         private readonly IDocumentTypeService _documentTypeService;
-<<<<<<< HEAD
         private readonly IDocumentTypeFieldService _documentTypeFieldService;
 
-        public DocumentTypesController(
-            IDocumentTypeService documentTypeService, IDocumentTypeFieldService documentTypeFieldService)
-=======
-        public DocumentTypesController(IDocumentTypeService documentTypeService)
->>>>>>> 1531ccf084a113926a4f340bdc5e2edfe87a64aa
+        public DocumentTypesController(IDocumentTypeService documentTypeService,
+            IDocumentTypeFieldService documentTypeFieldService)
         {
             _documentTypeService = documentTypeService;
             _documentTypeFieldService = documentTypeFieldService;

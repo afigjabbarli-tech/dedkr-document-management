@@ -18,9 +18,7 @@ namespace DEDKR.DocumentManagement.WebAPI
                 "Configurations/File/file_categories.json",
                 optional: false,
                 reloadOnChange: true);
-<<<<<<< HEAD
 
-            // File category options
             builder.Services
                 .AddOptions<FileCategoryOptions>()
                 .Bind(builder.Configuration)
@@ -33,10 +31,7 @@ namespace DEDKR.DocumentManagement.WebAPI
             builder.Services.Configure<FileStorageOptions>(
                 builder.Configuration.GetSection(
                     FileStorageOptions.SectionName));
-=======
->>>>>>> 1531ccf084a113926a4f340bdc5e2edfe87a64aa
 
-            // File category options
             builder.Services
                 .AddOptions<FileCategoryOptions>()
                 .Bind(builder.Configuration)
