@@ -65,6 +65,8 @@ namespace DEDKR.DocumentManagement.WebAPI
             // Database
             builder.Services.AddDatabase();
 
+            builder.Services.AddCorsServices(builder.Configuration);
+
             // Repositories
             builder.Services.AddRepositories();
 
@@ -78,10 +80,11 @@ namespace DEDKR.DocumentManagement.WebAPI
             // Configure the HTTP request pipeline
             if (app.Environment.IsDevelopment())
             {
-                app.UseSwagger();
-                app.UseSwaggerUI();
+               
             }
 
+            app.UseSwagger();
+            app.UseSwaggerUI();
             app.UseHttpsRedirection();
 
             // Public file storage configuration
@@ -138,6 +141,8 @@ namespace DEDKR.DocumentManagement.WebAPI
                         "X-Content-Type-Options"] = "nosniff";
                 }
             });
+
+            app.UseCors(CorsExtensions.CorsPolicyName);
 
             app.UseAuthorization();
 
