@@ -83,6 +83,12 @@ namespace DEDKR.DocumentManagement.WebAPI
                
             }
 
+            if(app.Environment.IsProduction())
+            {
+                app.UseSwagger();
+                app.UseSwaggerUI();
+            }
+
             app.UseSwagger();
             app.UseSwaggerUI();
             app.UseHttpsRedirection();
