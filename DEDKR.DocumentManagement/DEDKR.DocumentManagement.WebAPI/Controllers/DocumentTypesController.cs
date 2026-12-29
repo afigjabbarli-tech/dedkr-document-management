@@ -1,5 +1,6 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 
 namespace DEDKR.DocumentManagement.WebAPI.Controllers
 {
@@ -78,6 +79,21 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
                 .GetPropertyTypeOptionsAsync(
                     document_type_id,
                     search,
+                    cancellationToken);
+
+            return Ok(result);
+        }
+
+        [HttpGet("main/with-details")]
+        public async Task<IActionResult>
+        GetMainDocumentTypesWithPropertyTypesAsync(
+        [FromQuery]
+        string? search = null,
+        CancellationToken cancellationToken = default)
+        {
+            var result = await _documentTypeService
+                .GetMainDocumentTypesWithPropertyTypesAsync
+                    (search,
                     cancellationToken);
 
             return Ok(result);

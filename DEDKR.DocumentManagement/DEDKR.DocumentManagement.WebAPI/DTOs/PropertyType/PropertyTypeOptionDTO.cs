@@ -5,5 +5,6 @@
         public long value { get; set; }
 
         public string label { get; set; } = null!;
+
     }
 }

@@ -27,5 +27,10 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts
             long documentTypeId,
             string? search,
             CancellationToken cancellationToken = default);
+
+        Task<List<MainDocumentTypeOptionDTO>>
+        GetMainDocumentTypesWithPropertyTypesAsync(
+        string? search = null,
+        CancellationToken cancellationToken = default);
     }
 }

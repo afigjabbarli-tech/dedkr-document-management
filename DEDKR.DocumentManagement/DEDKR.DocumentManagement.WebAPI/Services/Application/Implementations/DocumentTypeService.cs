@@ -93,5 +93,20 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
 
             return _mapper.Map<List<PropertyTypeOptionDTO>>(propertyTypes);
         }
+
+        public async Task<List<MainDocumentTypeOptionDTO>>
+        GetMainDocumentTypesWithPropertyTypesAsync(
+        string? search = null,
+        CancellationToken cancellationToken = default)
+        {
+            search = string.IsNullOrWhiteSpace(search)
+                ? null
+                : search.Trim();
+
+            return await _documentTypeRepository
+                .GetMainDocumentTypesWithPropertyTypesAsync(
+                    search,
+                    cancellationToken);
+        }
     }
 }

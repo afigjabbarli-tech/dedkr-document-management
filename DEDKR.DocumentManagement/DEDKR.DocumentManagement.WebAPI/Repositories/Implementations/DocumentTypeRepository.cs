@@ -1,9 +1,12 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Database.Contracts;
 using DEDKR.DocumentManagement.WebAPI.DTOs.DocumentType;
+using DEDKR.DocumentManagement.WebAPI.DTOs.PropertyType;
 using DEDKR.DocumentManagement.WebAPI.Entities;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
+using Microsoft.AspNetCore.Connections;
 using Microsoft.Data.SqlClient;
 using System.Data;
+using System.Text.Json;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 {
@@ -223,6 +226,107 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
             }
 
             return result;
+        }
+
+        public async Task<List<MainDocumentTypeOptionDTO>>
+            GetMainDocumentTypesWithPropertyTypesAsync(
+                string? search = null,
+                CancellationToken cancellationToken = default)
+        {
+            const string query = """
+                SELECT
+                    DOCUMENT_TYPE_ID,
+                    NAME,
+                    CHILD_DOCUMENT_TYPE_COUNT,
+                    PROPERTY_TYPES
+                FROM [dbo].[UFN_GET_MAIN_DOCUMENT_TYPES](@SEARCH)
+                ORDER BY DOCUMENT_TYPE_ID;
+                """;
+
+            var documentTypes = new List<MainDocumentTypeOptionDTO>();
+
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
+
+            await connection.OpenAsync(cancellationToken);
+
+            await using var command = connection.CreateCommand();
+
+            command.CommandText = query;
+            command.CommandType = CommandType.Text;
+
+            command.Parameters.Add(
+                new SqlParameter("@SEARCH", SqlDbType.NVarChar, 500)
+                {
+                    Value = string.IsNullOrWhiteSpace(search)
+                        ? DBNull.Value
+                        : search.Trim()
+                });
+
+            await using var reader =
+                await command.ExecuteReaderAsync(cancellationToken);
+
+            int documentTypeIdOrdinal =
+                reader.GetOrdinal("DOCUMENT_TYPE_ID");
+
+            int nameOrdinal =
+                reader.GetOrdinal("NAME");
+
+            int childCountOrdinal =
+                reader.GetOrdinal("CHILD_DOCUMENT_TYPE_COUNT");
+
+            int propertyTypesOrdinal =
+                reader.GetOrdinal("PROPERTY_TYPES");
+
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                var propertyTypes = new List<PropertyTypeOptionDTO>();
+
+                if (!reader.IsDBNull(propertyTypesOrdinal))
+                {
+                    string json =
+                        reader.GetString(propertyTypesOrdinal);
+
+                    if (!string.IsNullOrWhiteSpace(json))
+                    {
+                        using var jsonDocument =
+                            JsonDocument.Parse(json);
+
+                        foreach (var item in
+                            jsonDocument.RootElement.EnumerateArray())
+                        {
+                            propertyTypes.Add(new PropertyTypeOptionDTO
+                            {
+                                value = item
+                                    .GetProperty("value")
+                                    .GetInt64(),
+
+                                label = item
+                                    .GetProperty("name")
+                                    .GetString()!
+                            });
+                        }
+                    }
+                }
+
+                documentTypes.Add(new MainDocumentTypeOptionDTO
+                {
+                    value = reader.GetInt64(documentTypeIdOrdinal),
+
+                    label = reader.IsDBNull(nameOrdinal)
+                        ? null
+                        : reader.GetString(nameOrdinal),
+
+                    child_document_type_count = 
+                        reader.IsDBNull(childCountOrdinal)
+                            ? null
+                            : checked((int)reader.GetInt64(childCountOrdinal)),
+
+                    property_types = propertyTypes
+                });
+            }
+
+            return documentTypes;
         }
     }
 }
