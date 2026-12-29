@@ -41,5 +41,17 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
 
             return Ok(result);
         }
+
+        [HttpGet("with-document-type-counts")]
+        public async Task<IActionResult>
+            GetPropertyTypesWithDocumentTypeCountsAsync(
+                CancellationToken cancellationToken = default)
+        {
+            var result = await _propertyTypeService
+                .GetPropertyTypesWithDocumentTypeCountsAsync(
+                    cancellationToken);
+
+            return Ok(result);
+        }
     }
 }

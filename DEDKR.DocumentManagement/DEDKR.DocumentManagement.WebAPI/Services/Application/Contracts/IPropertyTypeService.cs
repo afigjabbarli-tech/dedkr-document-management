@@ -12,5 +12,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts
         Task<List<PropertyTypeFieldRuleDTO>> GetPropertyTypeFieldRulesAsync(
             long propertyTypeId,
             CancellationToken cancellationToken = default);
+
+        Task<List<PropertyTypeWithDocumentTypeCountDTO>>
+            GetPropertyTypesWithDocumentTypeCountsAsync(
+                CancellationToken cancellationToken = default);
     }
 }

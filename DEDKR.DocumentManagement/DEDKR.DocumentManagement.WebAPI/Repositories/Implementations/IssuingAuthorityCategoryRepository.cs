@@ -1,6 +1,9 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Database.Contracts;
+using DEDKR.DocumentManagement.WebAPI.DTOs.IssuingAuthorityCategory;
 using DEDKR.DocumentManagement.WebAPI.Entities;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
+using Microsoft.AspNetCore.Connections;
+using System.Data;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 {
@@ -49,6 +52,65 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
                         ? null
                         : reader.GetString(1)
                 });
+            }
+
+            return categories;
+        }
+
+        public async Task<List<IssuingAuthorityCategoryWithCountDTO>>
+            GetCategoriesWithAuthorityCountsAsync(
+                CancellationToken cancellationToken = default)
+        {
+            const string procedureName =
+                "dbo.USP_GET_ISSUING_AUTHORITY_CATEGORIES_WITH_COUNTS";
+
+            var categories =
+                new List<IssuingAuthorityCategoryWithCountDTO>();
+
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
+
+            await connection.OpenAsync(cancellationToken);
+
+            await using var command = connection.CreateCommand();
+
+            command.CommandText = procedureName;
+            command.CommandType = CommandType.StoredProcedure;
+
+            await using var reader =
+                await command.ExecuteReaderAsync(cancellationToken);
+
+            int categoryIdOrdinal =
+                reader.GetOrdinal("ISSUING_AUTHORITY_CATEGORY_ID");
+
+            int nameOrdinal =
+                reader.GetOrdinal("NAME");
+
+            int descriptionOrdinal =
+                reader.GetOrdinal("DESCRIPTION");
+
+            int authorityCountOrdinal =
+                reader.GetOrdinal("AUTHORITY_COUNT");
+
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                categories.Add(
+                    new IssuingAuthorityCategoryWithCountDTO
+                    {
+                        issuing_authority_category_id =
+                            reader.GetInt64(categoryIdOrdinal),
+
+                        name =
+                            reader.GetString(nameOrdinal),
+
+                        description =
+                            reader.IsDBNull(descriptionOrdinal)
+                                ? null
+                                : reader.GetString(descriptionOrdinal),
+
+                        authority_count =
+                            reader.GetInt64(authorityCountOrdinal)
+                    });
             }
 
             return categories;

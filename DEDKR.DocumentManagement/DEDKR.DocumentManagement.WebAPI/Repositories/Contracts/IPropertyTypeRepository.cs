@@ -1,4 +1,5 @@
-﻿using DEDKR.DocumentManagement.WebAPI.Entities;
+﻿using DEDKR.DocumentManagement.WebAPI.DTOs.PropertyType;
+using DEDKR.DocumentManagement.WebAPI.Entities;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
 {
@@ -12,5 +13,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
         Task<List<PropertyTypeFieldRule>> GetPropertyTypeFieldRulesAsync(
             long propertyTypeId,
             CancellationToken cancellationToken = default);
+
+        Task<List<PropertyTypeWithDocumentTypeCountDTO>>
+            GetPropertyTypesWithDocumentTypeCountsAsync(
+                CancellationToken cancellationToken = default);
     }
 }

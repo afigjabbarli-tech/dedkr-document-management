@@ -1,4 +1,5 @@
-﻿using DEDKR.DocumentManagement.WebAPI.Entities;
+﻿using DEDKR.DocumentManagement.WebAPI.DTOs.IssuingAuthorityCategory;
+using DEDKR.DocumentManagement.WebAPI.Entities;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
 {
@@ -6,5 +7,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
     {
         Task<List<IssuingAuthorityCategory>> GetIssuingAuthorityCategoryOptionsAsync(
             CancellationToken cancellationToken = default);
+
+        Task<List<IssuingAuthorityCategoryWithCountDTO>>
+            GetCategoriesWithAuthorityCountsAsync(
+                CancellationToken cancellationToken = default);
     }
 }

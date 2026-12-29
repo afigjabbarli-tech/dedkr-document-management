@@ -1,6 +1,8 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Database.Contracts;
+using DEDKR.DocumentManagement.WebAPI.DTOs.PropertyType;
 using DEDKR.DocumentManagement.WebAPI.Entities;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
+using Microsoft.AspNetCore.Connections;
 using Microsoft.Data.SqlClient;
 using System.Data;
 
@@ -110,6 +112,57 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
             }
 
             return result;
+        }
+
+        public async Task<List<PropertyTypeWithDocumentTypeCountDTO>>
+            GetPropertyTypesWithDocumentTypeCountsAsync(
+                CancellationToken cancellationToken = default)
+        {
+            const string procedureName =
+                "dbo.USP_GET_PROPERTY_TYPES_WITH_DOCUMENT_TYPE_COUNTS";
+
+            var propertyTypes =
+                new List<PropertyTypeWithDocumentTypeCountDTO>();
+
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
+
+            await connection.OpenAsync(cancellationToken);
+
+            await using var command = connection.CreateCommand();
+
+            command.CommandText = procedureName;
+            command.CommandType = CommandType.StoredProcedure;
+
+            await using var reader =
+                await command.ExecuteReaderAsync(cancellationToken);
+
+            int valueOrdinal =
+                reader.GetOrdinal("VALUE");
+
+            int nameOrdinal =
+                reader.GetOrdinal("NAME");
+
+            int documentTypeCountOrdinal =
+                reader.GetOrdinal("DOCUMENT_TYPE_COUNT");
+
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                propertyTypes.Add(
+                    new PropertyTypeWithDocumentTypeCountDTO
+                    {
+                        value =
+                            reader.GetInt64(valueOrdinal),
+
+                        name =
+                            reader.GetString(nameOrdinal),
+
+                        document_type_count =
+                            reader.GetInt64(documentTypeCountOrdinal)
+                    });
+            }
+
+            return propertyTypes;
         }
     }
 }

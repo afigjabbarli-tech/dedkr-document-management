@@ -8,11 +8,13 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
     public class IssuingAuthoritiesController : ControllerBase
     {
         private readonly IIssuingAuthorityService _issuingAuthorityService;
+        private readonly IIssuingAuthorityCategoryService _issuingAuthorityCategoryService;
 
         public IssuingAuthoritiesController(
-            IIssuingAuthorityService issuingAuthorityService)
+            IIssuingAuthorityService issuingAuthorityService, IIssuingAuthorityCategoryService issuingAuthorityCategoryService)
         {
             _issuingAuthorityService = issuingAuthorityService;
+            _issuingAuthorityCategoryService = issuingAuthorityCategoryService;
         }
 
         [HttpGet("{document_type_id:long}/show-options")]
@@ -28,6 +30,16 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
                     document_type_id,
                     search,
                     cancellationToken);
+
+            return Ok(result);
+        }
+
+        [HttpGet("with-authority-counts")]
+        public async Task<IActionResult> GetCategoriesWithAuthorityCountsAsync(
+            CancellationToken cancellationToken = default)
+        {
+            var result = await _issuingAuthorityCategoryService
+                .GetCategoriesWithAuthorityCountsAsync(cancellationToken);
 
             return Ok(result);
         }

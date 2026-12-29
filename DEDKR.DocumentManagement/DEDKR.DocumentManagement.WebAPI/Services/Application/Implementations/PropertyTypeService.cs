@@ -51,5 +51,14 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
 
             return _mapper.Map<List<PropertyTypeFieldRuleDTO>>(fieldRules);
         }
+
+        public async Task<List<PropertyTypeWithDocumentTypeCountDTO>>
+                GetPropertyTypesWithDocumentTypeCountsAsync(
+                    CancellationToken cancellationToken = default)
+        {
+            return await _propertyTypeRepository
+                .GetPropertyTypesWithDocumentTypeCountsAsync(
+                    cancellationToken);
+        }
     }
 }
