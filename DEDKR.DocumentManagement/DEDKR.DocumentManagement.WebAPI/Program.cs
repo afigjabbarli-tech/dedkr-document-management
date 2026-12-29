@@ -2,6 +2,7 @@ using DEDKR.DocumentManagement.WebAPI.Extensions;
 using DEDKR.DocumentManagement.WebAPI.Options.File;
 using DEDKR.DocumentManagement.WebAPI.Services.Infrastructure.Contracts;
 using DEDKR.DocumentManagement.WebAPI.Services.Infrastructure.Implementations;
+using DEDKR.DocumentManagement.WebAPI.SpecialFields;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 
@@ -65,7 +66,16 @@ namespace DEDKR.DocumentManagement.WebAPI
             // Database
             builder.Services.AddDatabase();
 
+<<<<<<< Updated upstream
             builder.Services.AddCorsServices(builder.Configuration);
+=======
+<<<<<<< HEAD
+            builder.Services.AddScoped<SpecialFieldStore>();
+            builder.Services.AddScoped<SpecialFieldService>();
+=======
+            builder.Services.AddCorsServices(builder.Configuration);
+>>>>>>> b1fffed72f602ffd46534ee30dc32b927936542b
+>>>>>>> Stashed changes
 
             // Repositories
             builder.Services.AddRepositories();

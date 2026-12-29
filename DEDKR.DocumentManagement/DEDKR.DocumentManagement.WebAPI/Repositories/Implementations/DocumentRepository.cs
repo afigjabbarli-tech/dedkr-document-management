@@ -3,80 +3,22 @@ using DEDKR.DocumentManagement.WebAPI.Entities;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
 using System.Data;
 
-namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
+namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations;
+
+public sealed class DocumentRepository(ISqlSession session) : IDocumentRepository
 {
-    public class DocumentRepository : IDocumentRepository
+    public async Task<long> AddDocumentAsync(Document document, CancellationToken cancellationToken = default)
     {
-        private readonly ISqlSession _sqlSession;
-
-        public DocumentRepository(ISqlSession sqlSession)
-        {
-            _sqlSession = sqlSession;
-        }
-
-        public async Task<long> AddDocumentAsync(
-            Document document,
-            CancellationToken cancellationToken = default)
-        {
-            const string query = """
-                INSERT INTO dbo.TBL_DOCUMENTS
-                (
-                    DOCUMENT_TYPE_ID,
-                    DOCUMENT_NAME,
-                    ISSUING_AUTHORITY_NAME,
-                    DOCUMENT_DATE,
-                    DOCUMENT_NUMBER,
-                    SIGNATORY_NAME
-                )
-                VALUES
-                (
-                    @DocumentTypeId,
-                    @DocumentName,
-                    @IssuingAuthorityName,
-                    @DocumentDate,
-                    @DocumentNumber,
-                    @SignatoryName
-                );
-
-                SELECT CAST(SCOPE_IDENTITY() AS BIGINT);
-                """;
-
-            await using var command =
-                _sqlSession.Connection.CreateCommand();
-
-            command.Transaction = _sqlSession.Transaction;
-            command.CommandText = query;
-
-            command.Parameters.Add(
-                "@DocumentTypeId",
-                SqlDbType.BigInt).Value = document.DocumentTypeId;
-
-            command.Parameters.Add(
-                "@DocumentName",
-                SqlDbType.NVarChar, -1).Value = document.DocumentName;
-
-            command.Parameters.Add(
-                "@IssuingAuthorityName",
-                SqlDbType.NVarChar, -1).Value =
-                    (object?)document.IssuingAuthorityName ?? DBNull.Value;
-
-            command.Parameters.Add(
-                "@DocumentDate",
-                SqlDbType.Date).Value = document.DocumentDate;
-
-            command.Parameters.Add(
-                "@DocumentNumber",
-                SqlDbType.NVarChar, -1).Value = document.DocumentNumber;
-
-            command.Parameters.Add(
-                "@SignatoryName",
-                SqlDbType.NVarChar, -1).Value =
-                    (object?)document.SignatoryName ?? DBNull.Value;
-
-            var result = await command
-                .ExecuteScalarAsync(cancellationToken);
-
-            return (long)result!;
-        }
+        await using var cmd = session.Connection.CreateCommand();
+        cmd.Transaction = session.Transaction;
+        cmd.CommandText = """
+            INSERT dbo.TBL_DOCUMENTS (DOCUMENT_TYPE_ID,DOCUMENT_DATE,DOCUMENT_NUMBER)
+            VALUES (@type,@date,@number);
+            SELECT CAST(SCOPE_IDENTITY() AS bigint);
+            """;
+        cmd.Parameters.Add("@type", SqlDbType.BigInt).Value = document.DocumentTypeId;
+        cmd.Parameters.Add("@date", SqlDbType.Date).Value = (object?)document.DocumentDate ?? DBNull.Value;
+        cmd.Parameters.Add("@number", SqlDbType.NVarChar, -1).Value = (object?)document.DocumentNumber ?? DBNull.Value;
+        return (long)(await cmd.ExecuteScalarAsync(cancellationToken))!;
     }
 }

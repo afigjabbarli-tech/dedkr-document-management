@@ -1,5 +1,6 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Services.Application.Contracts;
 using DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations;
+using DEDKR.DocumentManagement.WebAPI.SpecialFields;
 
 namespace DEDKR.DocumentManagement.WebAPI.Extensions
 {
@@ -9,38 +10,15 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
             this IServiceCollection services)
         {
 
-            services.AddScoped<
-                IIssuingAuthorityService,
-                IssuingAuthorityService>();
-
-            //services.AddScoped<
-            //    IPropertyTypeService,
-            //    PropertyTypeService>();
-
-            services.AddScoped<
-                IDocumentTypeService,
-                DocumentTypeService>();
-
-            //services.AddScoped<
-            //    IDocumentService,
-            //    DocumentService>();
-
-            services.AddScoped<
-                IPersonTypeService,
-                PersonTypeService>();
-
-            services.AddScoped<
-                IDocumentTypeFieldService,
-                DocumentTypeFieldService>();
-
-            services.AddScoped<IIdentityCardTypeService,
-                IdentityCardTypeService>();
-
+            services.AddScoped<IIssuingAuthorityService, IssuingAuthorityService>();
+            services.AddScoped<IDocumentTypeService, DocumentTypeService>();
+            services.AddScoped<IPersonTypeService, PersonTypeService>();
+            services.AddScoped<IDocumentTypeFieldService, DocumentTypeFieldService>();
+            services.AddScoped<IIdentityCardTypeService, IdentityCardTypeService>();
             services.AddScoped<IIndividualService, IndividualService>();
-
             services.AddScoped<ILegalEntityService, LegalEntityService>();
-
             services.AddScoped<IPropertyTypeService, PropertyTypeService>();
+            services.AddScoped<ISpecialFieldService, SpecialFieldService>();
 
             return services;
         }
