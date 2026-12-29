@@ -33,5 +33,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
             GetMainDocumentTypesWithPropertyTypesAsync(
             string? search = null,
             CancellationToken cancellationToken = default);
+
+        Task<DocumentType?> GetChildDocumentTypeByIdAsync(
+            long documentTypeId,
+            CancellationToken cancellationToken = default);
     }
 }

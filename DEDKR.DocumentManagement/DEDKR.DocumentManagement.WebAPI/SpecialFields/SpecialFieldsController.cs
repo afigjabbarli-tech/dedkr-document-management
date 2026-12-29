@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace DEDKR.DocumentManagement.WebAPI.SpecialFields;
 
-[ApiController, Route("api/v1"), FormException]
+[ApiController, Route("api/v1/special-fields"), FormException]
 public sealed class SpecialFieldsController(ISpecialFieldService service) : ControllerBase
 {
     [HttpGet("document-types/{type:long:min(1)}/fields")]

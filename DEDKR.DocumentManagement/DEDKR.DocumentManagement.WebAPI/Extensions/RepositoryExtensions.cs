@@ -26,10 +26,15 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
             services.AddScoped<IPropertyTypeRepository, PropertyTypeRepository>();
             services.AddScoped<ISpecialFieldStore, SpecialFieldStore>();
             services.AddScoped<IStreetRepository, StreetRepository>();
+            services.AddScoped<IPersonRepository, PersonRepository>();
 
             services.AddScoped<
                 ITerritorialUnitRepository,
                 TerritorialUnitRepository>();
+
+            services.AddScoped<
+                IDocumentTypePropertyTypeRepository,
+                DocumentTypePropertyTypeRepository>();
 
             return services;
         }

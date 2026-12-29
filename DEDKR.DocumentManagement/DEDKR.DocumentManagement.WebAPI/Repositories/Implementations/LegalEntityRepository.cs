@@ -9,11 +9,14 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
     public class LegalEntityRepository : ILegalEntityRepository
     {
         private readonly ISqlConnectionFactory _sqlConnectionFactory;
+        private readonly ISqlSession _sqlSession;
 
         public LegalEntityRepository(
-            ISqlConnectionFactory sqlConnectionFactory)
+            ISqlConnectionFactory sqlConnectionFactory,
+            ISqlSession sqlSession)
         {
             _sqlConnectionFactory = sqlConnectionFactory;
+            _sqlSession = sqlSession;
         }
 
         // VÖEN əsasında hüquqi şəxsin məlumatlarını əldə edir.
@@ -30,8 +33,8 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 
             command.CommandType = CommandType.StoredProcedure;
 
-            command.Parameters.Add("@TIN", SqlDbType.NVarChar, -1)
-                .Value = tin;
+            command.Parameters.Add(
+                "@TIN", SqlDbType.NVarChar, -1).Value = tin;
 
             await connection.OpenAsync(cancellationToken);
 
@@ -39,7 +42,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
                 await command.ExecuteReaderAsync(cancellationToken);
 
             if (!await reader.ReadAsync(cancellationToken))
+            {
                 return null;
+            }
 
             var legalEntity = new LegalEntity
             {
@@ -63,6 +68,73 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
             }
 
             return legalEntity;
+        }
+
+        // Hüquqi şəxsin məlumatlarını bazaya əlavə edir.
+        public async Task<long> AddLegalEntityAsync(
+            LegalEntity legalEntity,
+            CancellationToken cancellationToken = default)
+        {
+            ArgumentNullException.ThrowIfNull(legalEntity);
+
+            const string query = """
+                INSERT INTO [dbo].[TBL_LEGAL_ENTITIES]
+                (
+                    PERSON_ID,
+                    PERSON_TYPE_ID,
+                    NAME,
+                    TIN,
+                    ADDRESS
+                )
+                VALUES
+                (
+                    @PERSON_ID,
+                    @PERSON_TYPE_ID,
+                    @NAME,
+                    @TIN,
+                    @ADDRESS
+                );
+                """;
+
+            await using var command =
+                _sqlSession.Connection.CreateCommand();
+
+            command.Transaction = _sqlSession.Transaction;
+            command.CommandText = query;
+            command.CommandType = CommandType.Text;
+
+            command.Parameters.Add(
+                "@PERSON_ID",
+                SqlDbType.BigInt).Value =
+                    legalEntity.PersonId;
+
+            command.Parameters.Add(
+                "@PERSON_TYPE_ID",
+                SqlDbType.BigInt).Value =
+                    legalEntity.PersonTypeId;
+
+            command.Parameters.Add(
+                "@NAME",
+                SqlDbType.NVarChar,
+                -1).Value =
+                    (object?)legalEntity.Name ?? DBNull.Value;
+
+            command.Parameters.Add(
+                "@TIN",
+                SqlDbType.NVarChar,
+                -1).Value =
+                    (object?)legalEntity.Tin ?? DBNull.Value;
+
+            command.Parameters.Add(
+                "@ADDRESS",
+                SqlDbType.NVarChar,
+                -1).Value =
+                    (object?)legalEntity.Address ?? DBNull.Value;
+
+            await command.ExecuteNonQueryAsync(
+                cancellationToken);
+
+            return legalEntity.PersonId;
         }
     }
 }

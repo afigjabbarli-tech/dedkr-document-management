@@ -328,5 +328,86 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 
             return documentTypes;
         }
+
+        public async Task<DocumentType?> GetChildDocumentTypeByIdAsync(
+    long documentTypeId,
+    CancellationToken cancellationToken = default)
+        {
+            const string query = """
+        SELECT
+            DOCUMENT_TYPE_ID,
+            DOCUMENT_CATEGORY_ID,
+            PARENT_DOCUMENT_TYPE_ID,
+            NAME,
+            DESCRIPTION
+        FROM [dbo].[DIC_DOCUMENT_TYPES]
+        WHERE DOCUMENT_TYPE_ID = @DOCUMENT_TYPE_ID
+          AND DOCUMENT_CATEGORY_ID = @DOCUMENT_CATEGORY_ID
+          AND PARENT_DOCUMENT_TYPE_ID IS NOT NULL;
+        """;
+
+            await using var connection =
+                _sqlConnectionFactory.CreateConnection();
+
+            await connection.OpenAsync(cancellationToken);
+
+            await using var command = connection.CreateCommand();
+
+            command.CommandText = query;
+
+            command.Parameters.Add(
+                new SqlParameter("@DOCUMENT_TYPE_ID", SqlDbType.BigInt)
+                {
+                    Value = documentTypeId
+                });
+
+            command.Parameters.Add(
+                new SqlParameter("@DOCUMENT_CATEGORY_ID", SqlDbType.BigInt)
+                {
+                    Value = 2L
+                });
+
+            await using var reader =
+                await command.ExecuteReaderAsync(
+                    CommandBehavior.SingleRow,
+                    cancellationToken);
+
+            if (!await reader.ReadAsync(cancellationToken))
+            {
+                return null;
+            }
+
+            int documentTypeIdOrdinal =
+                reader.GetOrdinal("DOCUMENT_TYPE_ID");
+
+            int documentCategoryIdOrdinal =
+                reader.GetOrdinal("DOCUMENT_CATEGORY_ID");
+
+            int parentDocumentTypeIdOrdinal =
+                reader.GetOrdinal("PARENT_DOCUMENT_TYPE_ID");
+
+            int nameOrdinal =
+                reader.GetOrdinal("NAME");
+
+            int descriptionOrdinal =
+                reader.GetOrdinal("DESCRIPTION");
+
+            return new DocumentType
+            {
+                Id = reader.GetInt64(documentTypeIdOrdinal),
+
+                DocumentCategoryId =
+                    reader.GetInt64(documentCategoryIdOrdinal),
+
+                ParentDocumentTypeId =
+                    reader.GetInt64(parentDocumentTypeIdOrdinal),
+
+                Name = reader.GetString(nameOrdinal),
+
+                Description = reader.IsDBNull(descriptionOrdinal)
+                    ? null
+                    : reader.GetString(descriptionOrdinal)
+            };
+        }
     }
 }

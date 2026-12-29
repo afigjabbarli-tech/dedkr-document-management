@@ -5,65 +5,47 @@ using System.Data;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 {
-    public class DocumentPersonRepository : IDocumentPersonRepository
+    public sealed class DocumentPersonRepository(
+        ISqlSession session) : IDocumentPersonRepository
     {
-        private readonly ISqlSession _sqlSession;
-
-        public DocumentPersonRepository(ISqlSession sqlSession)
-        {
-            _sqlSession = sqlSession;
-        }
-
         public async Task AddDocumentPersonAsync(
             DocumentPerson documentPerson,
             CancellationToken cancellationToken = default)
         {
+            ArgumentNullException.ThrowIfNull(documentPerson);
+
             const string query = """
-                INSERT INTO dbo.TBL_DOCUMENT_PERSONS
+                INSERT INTO [dbo].[TBL_DOCUMENT_PERSONS]
                 (
                     DOCUMENT_ID,
-                    PERSON_TYPE_ID,
-                    INDIVIDUAL_ID,
-                    LEGAL_ENTITY_ID
+                    PERSON_ID
                 )
                 VALUES
                 (
-                    @DocumentId,
-                    @PersonTypeId,
-                    @IndividualId,
-                    @LegalEntityId
+                    @DOCUMENT_ID,
+                    @PERSON_ID
                 );
                 """;
 
             await using var command =
-                _sqlSession.Connection.CreateCommand();
+                session.Connection.CreateCommand();
 
-            command.Transaction = _sqlSession.Transaction;
+            command.Transaction = session.Transaction;
             command.CommandText = query;
+            command.CommandType = CommandType.Text;
 
             command.Parameters.Add(
-                "@DocumentId",
+                "@DOCUMENT_ID",
                 SqlDbType.BigInt).Value =
                     documentPerson.DocumentId;
 
             command.Parameters.Add(
-                "@PersonTypeId",
+                "@PERSON_ID",
                 SqlDbType.BigInt).Value =
-                    documentPerson.PersonTypeId;
+                    documentPerson.PersonId;
 
-            command.Parameters.Add(
-                "@IndividualId",
-                SqlDbType.BigInt).Value =
-                    (object?)documentPerson.IndividualId
-                    ?? DBNull.Value;
-
-            command.Parameters.Add(
-                "@LegalEntityId",
-                SqlDbType.BigInt).Value =
-                    (object?)documentPerson.LegalEntityId
-                    ?? DBNull.Value;
-
-            await command.ExecuteNonQueryAsync(cancellationToken);
+            await command.ExecuteNonQueryAsync(
+                cancellationToken);
         }
     }
 }

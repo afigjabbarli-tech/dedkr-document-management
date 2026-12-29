@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using DEDKR.DocumentManagement.WebAPI.DTOs.Document;
 using DEDKR.DocumentManagement.WebAPI.DTOs.LegalEntity;
 using DEDKR.DocumentManagement.WebAPI.Entities;
 
@@ -21,6 +22,23 @@ namespace DEDKR.DocumentManagement.WebAPI.MappingProfiles
                 .ForMember(
                     dest => dest.address,
                     opt => opt.MapFrom(src => src.Address));
+
+            CreateMap<LegalEntityCreateDTO, LegalEntity>()
+                .ForMember(
+                    dest => dest.PersonId,
+                    opt => opt.Ignore())
+                .ForMember(
+                    dest => dest.PersonTypeId,
+                    opt => opt.Ignore())
+                .ForMember(
+                    dest => dest.Name,
+                    opt => opt.MapFrom(src => src.name))
+                .ForMember(
+                    dest => dest.Tin,
+                    opt => opt.MapFrom(src => src.tin))
+                .ForMember(
+                    dest => dest.Address,
+                    opt => opt.MapFrom(src => src.address));
         }
     }
 }

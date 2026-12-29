@@ -86,18 +86,20 @@ namespace DEDKR.DocumentManagement.WebAPI
             // Configure the HTTP request pipeline
             if (app.Environment.IsDevelopment())
             {
-               
+                app.UseDeveloperExceptionPage();
             }
 
             if(app.Environment.IsProduction())
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
+                app.UseDeveloperExceptionPage();
             }
 
             app.UseSwagger();
             app.UseSwaggerUI();
             app.UseHttpsRedirection();
+            app.UseDeveloperExceptionPage();
 
             // Public file storage configuration
             var fileStorageOptions = app.Services

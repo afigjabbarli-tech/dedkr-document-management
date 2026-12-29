@@ -1,6 +1,6 @@
 ﻿namespace DEDKR.DocumentManagement.WebAPI.Enums
 {
-    public enum FileFormat
+    public enum FileFormat : byte
     {
         // Image
         JPEG = 1,

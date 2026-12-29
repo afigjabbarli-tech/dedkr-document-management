@@ -7,5 +7,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
         Task<long> AddPropertyDetailAsync(
             PropertyDetail propertyDetail,
             CancellationToken cancellationToken = default);
+
+        Task<long> AddPropertyInformationAsync(
+            PropertyInformation propertyInformation,
+            CancellationToken cancellationToken = default);
     }
 }
