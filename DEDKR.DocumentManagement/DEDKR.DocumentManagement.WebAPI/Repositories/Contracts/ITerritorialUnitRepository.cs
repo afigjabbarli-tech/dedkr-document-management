@@ -5,13 +5,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Contracts
 {
     public interface ITerritorialUnitRepository
     {
-        Task<TerritorialUnitOptionsResponseDTO?>
+        Task<List<TerritorialUnitOptionDTO>>
             GetTerritorialUnitOptionsAsync(
-                long? parentId = null,
+                string? search = null,
                 CancellationToken cancellationToken = default);
-
-        Task<TerritorialUnit?>
-            GetByIdAsync(long territorialUnitId,
-            CancellationToken cancellationToken = default);
     }
 }

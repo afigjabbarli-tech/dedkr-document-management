@@ -19,6 +19,11 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
             services.AddScoped<ILegalEntityService, LegalEntityService>();
             services.AddScoped<IPropertyTypeService, PropertyTypeService>();
             services.AddScoped<ISpecialFieldService, SpecialFieldService>();
+            services.AddScoped<IStreetService, StreetService>();
+
+            services.AddScoped<
+                ITerritorialUnitService,
+                TerritorialUnitService>();
 
             return services;
         }

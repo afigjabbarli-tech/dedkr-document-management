@@ -10,6 +10,7 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
         public static IServiceCollection AddDatabase(
             this IServiceCollection services)
         {
+
             // SQL Connection Factory
             services.AddSingleton<
                 ISqlConnectionFactory,
