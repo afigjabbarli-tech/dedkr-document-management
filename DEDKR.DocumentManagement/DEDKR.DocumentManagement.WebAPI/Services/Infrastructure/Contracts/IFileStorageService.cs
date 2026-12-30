@@ -9,5 +9,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Infrastructure.Contracts
             CancellationToken cancellationToken = default);
 
         string GetPublicUrl(string storageKey);
+
+        Task DeleteAsync(
+            string storageKey,
+            CancellationToken cancellationToken = default);
     }
 }

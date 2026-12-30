@@ -26,10 +26,8 @@ namespace DEDKR.DocumentManagement.WebAPI.Controllers
             CancellationToken cancellationToken = default)
         {
             var result = await _issuingAuthorityService
-                .GetIssuingAuthorityOptionsAsync(
-                    document_type_id,
-                    search,
-                    cancellationToken);
+        .GetIssuingAuthorityOptionsAsync(
+            cancellationToken);
 
             return Ok(result);
         }

@@ -15,15 +15,12 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
         }
 
         // Seçilmiş sənəd növünə uyğun sənədi verən qurumları qaytarır.
-        public async Task<List<IssuingAuthorityOptionDTO>> GetIssuingAuthorityOptionsAsync(
-            long documentTypeId,
-            string? search,
-            CancellationToken cancellationToken = default)
+        public async Task<List<IssuingAuthorityOptionDTO>>
+        GetIssuingAuthorityOptionsAsync(
+        CancellationToken cancellationToken = default)
         {
             return await _issuingAuthorityRepository
                 .GetIssuingAuthorityOptionsAsync(
-                    documentTypeId,
-                    search,
                     cancellationToken);
         }
     }

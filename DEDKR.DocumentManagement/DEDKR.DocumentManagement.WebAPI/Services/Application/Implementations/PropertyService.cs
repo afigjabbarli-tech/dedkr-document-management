@@ -85,7 +85,7 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Application.Implementations
                         propertyDetailCreateDTO.technical_details);
 
                 // 6. Texniki məlumatları əmlakla əlaqələndiririk.
-                propertyTechnicalDetail.PropertyDetailId =
+                propertyTechnicalDetail.PropertyInformationId =
                     propertyInformationId;
 
                 // 7. Texniki məlumatları əlavə edirik.

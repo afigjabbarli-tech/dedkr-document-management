@@ -201,6 +201,136 @@ namespace DEDKR.DocumentManagement.WebAPI.Services.Infrastructure.Implementation
             }
         }
 
+        public Task DeleteAsync(
+            string storageKey,
+            CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            // 1. Faylın fiziki yolunu müəyyən edirik.
+            string fullFilePath = ResolveFullFilePath(storageKey);
+
+            try
+            {
+                // 2. Faylın yerləşdiyi qovluqların təhlükəsizliyini yoxlayırıq.
+                EnsureFileDirectoryIsSafe(fullFilePath);
+
+                // 3. Faylın atributlarını yoxlayırıq.
+                FileAttributes attributes =
+                    File.GetAttributes(fullFilePath);
+
+                if ((attributes & FileAttributes.Directory) != 0)
+                {
+                    throw new InvalidOperationException(
+                        "Təqdim edilmiş storage key fayla aid deyil!");
+                }
+
+                if ((attributes & FileAttributes.ReparsePoint) != 0)
+                {
+                    throw new InvalidOperationException(
+                        "Simvolik linklərin silinməsinə icazə verilmir!");
+                }
+
+                // 4. Fiziki faylı silirik.
+                cancellationToken.ThrowIfCancellationRequested();
+
+                File.Delete(fullFilePath);
+            }
+            catch (FileNotFoundException)
+            {
+                // Fayl artıq mövcud deyil.
+                // Əməliyyat uğurlu hesab edilir.
+            }
+            catch (DirectoryNotFoundException)
+            {
+                // Faylın yerləşdiyi qovluq artıq mövcud deyil.
+                // Əməliyyat uğurlu hesab edilir.
+            }
+
+            return Task.CompletedTask;
+        }
+
+        private static void EnsureFileDirectoryIsSafe(
+            string fullFilePath)
+        {
+            string directoryPath = Path.GetDirectoryName(fullFilePath)
+                ?? throw new InvalidOperationException(
+                    "Faylın yerləşdiyi qovluğu müəyyən etmək mümkün olmadı!");
+
+            string root = Path.GetPathRoot(directoryPath)
+                ?? throw new InvalidOperationException(
+                    "Qovluğun root path məlumatı mövcud deyil!");
+
+            string current = root;
+
+            EnsureNotReparsePoint(current);
+
+            string[] segments = directoryPath[root.Length..].Split(
+                new[]
+                {
+            Path.DirectorySeparatorChar,
+            Path.AltDirectorySeparatorChar
+                },
+                StringSplitOptions.RemoveEmptyEntries);
+
+            foreach (string segment in segments)
+            {
+                current = Path.Combine(current, segment);
+
+                EnsureNotReparsePoint(current);
+            }
+        }
+
+        private string ResolveFullFilePath(string storageKey)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(storageKey);
+
+            if (Path.IsPathRooted(storageKey))
+            {
+                throw new ArgumentException(
+                    "Storage key nisbi fayl yolu olmalıdır!",
+                    nameof(storageKey));
+            }
+
+            string[] segments = storageKey.Split('/');
+
+            if (segments.Length != 4)
+            {
+                throw new ArgumentException(
+                    "Storage key strukturu düzgün deyil!",
+                    nameof(storageKey));
+            }
+
+            // Kateqoriya, sahib növü və istifadə məqsədi.
+            for (int index = 0; index < segments.Length - 1; index++)
+            {
+                ValidateDirectorySegment(segments[index]);
+            }
+
+            string fileName = segments[^1];
+
+            if (string.IsNullOrWhiteSpace(fileName) ||
+                fileName.Length > MaxFileNameComponentLength ||
+                fileName is "." or ".." ||
+                fileName.EndsWith('.') ||
+                fileName.StartsWith('.') ||
+                fileName.Any(c => !(char.IsAsciiLetterOrDigit(c) ||
+                                    c is '.' or '-' or '_')))
+            {
+                throw new ArgumentException(
+                    "Storage key daxilində fayl adı düzgün deyil!",
+                    nameof(storageKey));
+            }
+
+            string fullFilePath = Path.GetFullPath(
+                Path.Combine(_rootPath, storageKey));
+
+            // Storage root qovluğundan kənara çıxışı yoxlayırıq.
+            _ = BuildStorageKey(fullFilePath);
+
+            return fullFilePath;
+        }
+
         public string GetPublicUrl(string storageKey)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(storageKey);

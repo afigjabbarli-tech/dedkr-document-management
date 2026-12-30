@@ -20,30 +20,30 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
             PropertyTechnicalDetail propertyTechnicalDetail,
             CancellationToken cancellationToken = default)
         {
+            ArgumentNullException.ThrowIfNull(propertyTechnicalDetail);
+
             const string query = """
                 INSERT INTO dbo.TBL_PROPERTY_TECHNICAL_DETAILS
                 (
-                    PROPERTY_DETAIL_ID,
+                    PROPERTY_INFORMATION_ID,
                     TOTAL_AREA,
                     LIVING_AREA,
                     MAIN_AREA,
                     AUXILIARY_AREA,
                     ROOM_COUNT,
                     LAND_AREA,
-                    FLOOR_NUMBER,
-                    ENTRANCE
+                    PROPERTY_COUNT
                 )
                 VALUES
                 (
-                    @PropertyDetailId,
+                    @PropertyInformationId,
                     @TotalArea,
                     @LivingArea,
                     @MainArea,
                     @AuxiliaryArea,
                     @RoomCount,
                     @LandArea,
-                    @FloorNumber,
-                    @Entrance
+                    @PropertyCount
                 );
                 """;
 
@@ -52,11 +52,12 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 
             command.Transaction = _sqlSession.Transaction;
             command.CommandText = query;
+            command.CommandType = CommandType.Text;
 
             command.Parameters.Add(
-                "@PropertyDetailId",
+                "@PropertyInformationId",
                 SqlDbType.BigInt).Value =
-                    propertyTechnicalDetail.PropertyDetailId;
+                    propertyTechnicalDetail.PropertyInformationId;
 
             command.Parameters.Add(
                 "@TotalArea",
@@ -95,15 +96,9 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
                     ?? DBNull.Value;
 
             command.Parameters.Add(
-                "@FloorNumber",
+                "@PropertyCount",
                 SqlDbType.Int).Value =
-                    (object?)propertyTechnicalDetail.FloorNumber
-                    ?? DBNull.Value;
-
-            command.Parameters.Add(
-                "@Entrance",
-                SqlDbType.NVarChar, -1).Value =
-                    (object?)propertyTechnicalDetail.Entrance
+                    (object?)propertyTechnicalDetail.PropertyCount
                     ?? DBNull.Value;
 
             await command.ExecuteNonQueryAsync(cancellationToken);

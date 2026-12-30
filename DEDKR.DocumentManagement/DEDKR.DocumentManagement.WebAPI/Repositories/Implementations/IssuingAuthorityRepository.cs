@@ -1,12 +1,11 @@
 ﻿using DEDKR.DocumentManagement.WebAPI.Database.Contracts;
 using DEDKR.DocumentManagement.WebAPI.DTOs.IssuingAuthority;
 using DEDKR.DocumentManagement.WebAPI.Repositories.Contracts;
-using Microsoft.Data.SqlClient;
 using System.Data;
 
 namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
 {
-    public class IssuingAuthorityRepository
+    public sealed class IssuingAuthorityRepository
         : IIssuingAuthorityRepository
     {
         private readonly ISqlConnectionFactory _sqlConnectionFactory;
@@ -17,43 +16,44 @@ namespace DEDKR.DocumentManagement.WebAPI.Repositories.Implementations
             _sqlConnectionFactory = sqlConnectionFactory;
         }
 
-        public async Task<List<IssuingAuthorityOptionDTO>> GetIssuingAuthorityOptionsAsync(
-            long documentTypeId,
-            string? search,
-            CancellationToken cancellationToken = default)
+        public async Task<List<IssuingAuthorityOptionDTO>>
+            GetIssuingAuthorityOptionsAsync(
+                CancellationToken cancellationToken = default)
         {
-            var result = new List<IssuingAuthorityOptionDTO>();
+            const string procedureName =
+                "dbo.USP_GET_ISSUING_AUTHORITY_OPTIONS";
+
+            var issuingAuthorities =
+                new List<IssuingAuthorityOptionDTO>();
 
             await using var connection =
                 _sqlConnectionFactory.CreateConnection();
 
-            await using var command = new SqlCommand(
-                "dbo.USP_GET_ISSUING_AUTHORITY_OPTIONS",
-                connection);
-
-            command.CommandType = CommandType.StoredProcedure;
-
-            command.Parameters.Add("@DOCUMENT_TYPE_ID", SqlDbType.BigInt)
-                .Value = documentTypeId;
-
-            command.Parameters.Add("@SEARCH", SqlDbType.NVarChar, -1)
-                .Value = (object?)search ?? DBNull.Value;
-
             await connection.OpenAsync(cancellationToken);
+
+            await using var command =
+                connection.CreateCommand();
+
+            command.CommandText = procedureName;
+            command.CommandType = CommandType.StoredProcedure;
 
             await using var reader =
                 await command.ExecuteReaderAsync(cancellationToken);
 
             while (await reader.ReadAsync(cancellationToken))
             {
-                result.Add(new IssuingAuthorityOptionDTO
-                {
-                    value = reader.GetInt64(0),
-                    label = reader.GetString(1)
-                });
+                issuingAuthorities.Add(
+                    new IssuingAuthorityOptionDTO
+                    {
+                        value = reader.GetInt64(0),
+
+                        label = reader.IsDBNull(1)
+                            ? null
+                            : reader.GetString(1)
+                    });
             }
 
-            return result;
+            return issuingAuthorities;
         }
     }
 }

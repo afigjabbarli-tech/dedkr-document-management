@@ -8,45 +8,16 @@ namespace DEDKR.DocumentManagement.WebAPI.Mappings.Profiles
     {
         public PropertyTechnicalDetailMappingProfile()
         {
-            CreateMap<
-                PropertyTechnicalDetailCreateDTO,
-                PropertyTechnicalDetail>()
-
-                .ForMember(
-                    dest => dest.Id,
-                    opt => opt.Ignore())
-
-                .ForMember(
-                    dest => dest.PropertyDetailId,
-                    opt => opt.Ignore())
-
-                .ForMember(
-                    dest => dest.TotalArea,
-                    opt => opt.MapFrom(src => src.total_area))
-
-                .ForMember(
-                    dest => dest.LivingArea,
-                    opt => opt.MapFrom(src => src.living_area))
-
-                .ForMember(
-                    dest => dest.MainArea,
-                    opt => opt.MapFrom(src => src.main_area))
-
-                .ForMember(
-                    dest => dest.AuxiliaryArea,
-                    opt => opt.MapFrom(src => src.auxiliary_area))
-
-                .ForMember(
-                    dest => dest.RoomCount,
-                    opt => opt.MapFrom(src => src.room_count))
-
-                .ForMember(
-                    dest => dest.LandArea,
-                    opt => opt.MapFrom(src => src.land_area))
-
-                .ForMember(
-                    dest => dest.RoomCount,
-                    opt => opt.MapFrom(src => src.property_count));
+            CreateMap<PropertyTechnicalDetailCreateDTO, PropertyTechnicalDetail>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.PropertyInformationId, o => o.Ignore())
+                .ForMember(d => d.TotalArea, o => o.MapFrom(s => s.total_area))
+                .ForMember(d => d.LivingArea, o => o.MapFrom(s => s.living_area))
+                .ForMember(d => d.MainArea, o => o.MapFrom(s => s.main_area))
+                .ForMember(d => d.AuxiliaryArea, o => o.MapFrom(s => s.auxiliary_area))
+                .ForMember(d => d.RoomCount, o => o.MapFrom(s => s.room_count))
+                .ForMember(d => d.LandArea, o => o.MapFrom(s => s.land_area))
+                .ForMember(d => d.PropertyCount, o => o.MapFrom(s => s.property_count));
         }
     }
 }

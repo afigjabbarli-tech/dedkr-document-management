@@ -10,9 +10,6 @@ namespace DEDKR.DocumentManagement.WebAPI.Mappings.Profiles
         {
             CreateMap<DocumentCreateDTO, Document>()
                 .ForMember(
-                    dest => dest.Id,
-                    opt => opt.Ignore())
-                .ForMember(
                     dest => dest.DocumentTypeId,
                     opt => opt.MapFrom(src => src.document_type_id))
                 .ForMember(

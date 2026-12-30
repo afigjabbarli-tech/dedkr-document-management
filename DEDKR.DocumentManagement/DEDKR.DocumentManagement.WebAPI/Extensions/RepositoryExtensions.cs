@@ -29,6 +29,14 @@ namespace DEDKR.DocumentManagement.WebAPI.Extensions
             services.AddScoped<IPersonRepository, PersonRepository>();
 
             services.AddScoped<
+                IFileMetadataRepository,
+                FileMetadataRepository>();
+
+            services.AddScoped<
+                IFileAttachmentRepository,
+                FileAttachmentRepository>();
+
+            services.AddScoped<
                 ITerritorialUnitRepository,
                 TerritorialUnitRepository>();
 
